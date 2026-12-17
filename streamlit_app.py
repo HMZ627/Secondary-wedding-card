@@ -1293,7 +1293,7 @@ html_content = """
                        <div class="lineage-name">Haji Mukhtar Ahmed (Late)</div>
                        <div class="lineage-and">and</div>
                        <div class="lineage-label">Daughter of</div>
-                       <div class="lineage-name">Mr. Ahmed Mukhtar (Late)</div>
+                       <div class="lineage-name">Mr. Ahmer Mukhtar (Late)</div>
                    </div>
                </div>
                <div id="couple-photo-wrap-2" class="couple-photo-wrap-2">
