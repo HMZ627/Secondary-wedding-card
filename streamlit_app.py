@@ -5,7 +5,7 @@ import streamlit.components.v1 as components
 
 # Configure the page setting
 st.set_page_config(
-    page_title="Wedding Invitation - Mr. Asad Arsal & Ms. Rimsha Fatima",
+    page_title="Baraat Invitation - Ms. Rimsha Fatima",
     layout="wide",
     initial_sidebar_state="collapsed"
 )
@@ -42,16 +42,15 @@ st.markdown(
 )
 
 
-def load_image_html(base_name, img_id, alt_text, placeholder_text):
+def load_image_html(base_names, img_id, alt_text, placeholder_text):
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    candidates = [
-        f"{base_name}.png", f"{base_name}.webp", f"{base_name}.avif", f"{base_name}.jpg", f"{base_name}.jpeg",
-        os.path.join("images", f"{base_name}.png"),
-        os.path.join("images", f"{base_name}.webp"),
-        os.path.join("images", f"{base_name}.avif"),
-        os.path.join("images", f"{base_name}.jpg"),
-        os.path.join("images", f"{base_name}.jpeg"),
-    ]
+    exts = ["png", "webp", "avif", "jpg", "jpeg"]
+    candidates = []
+    for name in base_names:
+        for ext in exts:
+            candidates.append(f"{name}.{ext}")
+            candidates.append(os.path.join("images", f"{name}.{ext}"))
+
     for rel_path in candidates:
         full_path = os.path.join(base_dir, rel_path)
         if os.path.exists(full_path):
@@ -68,36 +67,54 @@ def load_image_html(base_name, img_id, alt_text, placeholder_text):
     )
 
 
-couple_photo_html = load_image_html(
-    "couple",
-    "couple-photo-img",
-    "Velvet Heart Box",
-    "Upload transparent <b>couple.png</b><br>(374 &times; 667)<br>to your GitHub repo root"
+oil_lamp_html = load_image_html(
+    ["oillamp", "Oillamp"],
+    "oillamp-img",
+    "Baraat Oil Lamp",
+    "Upload <b>oillamp.png</b><br>to your GitHub repo root"
 )
-couple_photo_1_html = load_image_html(
-    "couple1",
-    "couple-photo-img-1",
-    "Sealed Vintage Envelope",
-    "Upload transparent <b>couple1.png</b><br>to your GitHub repo root"
+png1_html = load_image_html(
+    ["PNG1", "png1", "PG1", "pg1"],
+    "png1-img",
+    "Baraat Left Decor",
+    "Upload transparent <b>PNG1.png</b><br>(or PG1.png) to repo root"
 )
-couple_photo_2_html = load_image_html(
-    "couple2",
-    "couple-photo-img-2",
+couple2_html = load_image_html(
+    ["couple2", "Couple2"],
+    "couple2-img",
     "Flower Bouquet",
     "Upload transparent <b>couple2.png</b><br>to your GitHub repo root"
 )
+couple_html = load_image_html(
+    ["couple", "Couple"],
+    "couple-img",
+    "Velvet Heart Box",
+    "Upload transparent <b>couple.png</b><br>to your GitHub repo root"
+)
+png2_html = load_image_html(
+    ["PNG2", "png2"],
+    "png2-img",
+    "Schedule Left Decor",
+    "Upload transparent <b>PNG2.png</b><br>to your GitHub repo root"
+)
 
-# HTML, CSS, JS payload
+# HTML, CSS, JS payload for Baraat Card
 html_content = """
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Wedding Invitation</title>
-    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:wght@700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <title>Baraat Invitation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:wght@700&family=Cinzel+Decorative:wght@700;900&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <style>
-        /* --- Primary Background: Clean Wedding White --- */
+        /* --- Shared Responsive Layout Variables --- */
+        :root {
+            --lamp-w: min(460px, 38vw);
+            --png2-w: min(900px, 58vw); /* 2.5x larger scale */
+        }
+
+        /* --- Primary Background: Rich Bright Red --- */
         html, body {
             margin: 0; padding: 0;
             overflow-x: clip;
@@ -106,22 +123,30 @@ html_content = """
         }
         body {
             font-family: 'Playfair Display', serif;
-            background-color: #ffffff;
-            background-image: radial-gradient(circle at 50% 30%, #ffffff 0%, #fcfbf9 68%, #f4efe8 100%);
-            color: #4a3222;
+            background-color: #c4122e;
+            color: #fff8eb;
+        }
+        #primary-theme-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-color: #c4122e;
+            background-image:
+                radial-gradient(circle at 50% 30%, rgba(242, 62, 86, 0.85) 0%, rgba(196, 18, 46, 0.55) 55%, rgba(130, 8, 28, 0.78) 100%);
         }
 
-        /* --- Secondary Background: Rich Woody Brown --- */
+        /* --- Secondary Background: Deep Royal Dark Red --- */
         #secondary-theme-backdrop {
             position: fixed;
             inset: 0;
             z-index: 0;
             pointer-events: none;
             opacity: 0;
-            background-color: #4a2c18;
+            background-color: #2e0309;
             background-image:
-                radial-gradient(circle at 50% 25%, rgba(150, 96, 56, 0.52) 0%, transparent 58%),
-                radial-gradient(ellipse at center, transparent 35%, rgba(30, 16, 7, 0.72) 100%);
+                radial-gradient(circle at 50% 28%, rgba(88, 10, 22, 0.65) 0%, transparent 60%),
+                radial-gradient(ellipse at center, rgba(46, 3, 9, 0.45) 30%, rgba(20, 1, 4, 0.96) 100%);
             transition: opacity 1.3s ease-in-out;
             will-change: opacity;
         }
@@ -129,7 +154,7 @@ html_content = """
             opacity: 1;
         }
 
-        /* --- High-FPS Fixed Parallax & Celebration Canvases --- */
+        /* --- High-FPS Fixed Parallax Canvases --- */
         .decor-canvas {
             position: fixed;
             top: 0; left: 0;
@@ -139,13 +164,12 @@ html_content = """
             transition: opacity 1.8s ease-out;
         }
         #bg-decor-canvas { z-index: 1; }
-        #mid-birds-canvas { z-index: 10; }
         #fg-decor-canvas { z-index: 50; }
         .decor-canvas.decor-revealed {
             opacity: 1;
         }
 
-        /* --- WebGL / Canvas Silky Cloth Curtain --- */
+        /* --- WebGL / Canvas Silky Cloth Curtain (Opening) --- */
         #curtain-wrapper {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             z-index: 9999; pointer-events: auto; overflow: hidden;
@@ -157,8 +181,8 @@ html_content = """
 
         .open-btn {
             position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            background: linear-gradient(145deg, #ffffff, #f3ece1);
-            color: #6b2416;
+            background: linear-gradient(145deg, #fdf8ec, #eadbc0);
+            color: #800000;
             padding: 18px 48px; font-size: 38px; cursor: pointer;
             border-radius: 12px; border: 2px solid #d4af37;
             box-shadow: 0 10px 28px rgba(0,0,0,0.55), inset 0 0 10px rgba(212, 175, 55, 0.35);
@@ -206,24 +230,92 @@ html_content = """
             overflow: hidden;
         }
 
-        /* --- Part 1 Container (White Primary Background) --- */
+        /* =========================================================
+           GOLDEN SECTION DIVIDERS (6px Metallic Gold + Emblem)
+           ========================================================= */
+        .gold-section-divider {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(212, 175, 55, 0.25) 5%, 
+                #d4af37 25%, 
+                #fff4b8 50%, 
+                #d4af37 75%, 
+                rgba(212, 175, 55, 0.25) 95%, 
+                transparent 100%
+            );
+            box-shadow: 0 0 16px rgba(245, 211, 118, 0.85), 0 2px 4px rgba(0, 0, 0, 0.45);
+            z-index: 25;
+            pointer-events: none;
+        }
+        .gold-section-divider::before {
+            content: '❖';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff4b8;
+            font-size: 22px;
+            line-height: 1;
+            text-shadow: 0 0 10px #d4af37, 0 0 16px rgba(255, 244, 184, 0.95);
+            background: rgba(60, 4, 12, 0.72);
+            border-radius: 50%;
+            padding: 2px 7px;
+        }
+
+        /* Vertical Golden Side Boundary Lines + Emblem (Looking Forward Section) */
+        .gold-vertical-divider {
+            position: absolute;
+            top: 2%;
+            height: 96%;
+            width: 6px;
+            background: linear-gradient(180deg,
+                transparent 0%,
+                rgba(212, 175, 55, 0.25) 5%,
+                #d4af37 25%,
+                #fff4b8 50%,
+                #d4af37 75%,
+                rgba(212, 175, 55, 0.25) 95%,
+                transparent 100%
+            );
+            box-shadow: 0 0 16px rgba(245, 211, 118, 0.85), 2px 0 4px rgba(0, 0, 0, 0.45);
+            z-index: 25;
+            pointer-events: none;
+        }
+        .gold-vertical-divider.left {
+            left: clamp(20px, 16vw, 240px);
+        }
+        .gold-vertical-divider.right {
+            right: clamp(20px, 16vw, 240px);
+        }
+        .gold-vertical-divider::before {
+            content: '❖';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff4b8;
+            font-size: 22px;
+            line-height: 1;
+            text-shadow: 0 0 10px #d4af37, 0 0 16px rgba(255, 244, 184, 0.95);
+            background: rgba(46, 3, 9, 0.75);
+            border-radius: 50%;
+            padding: 5px 2px;
+        }
+
+        /* --- Part 1 Container (Bright Red Primary Background) --- */
         .part1-container {
             position: relative;
             z-index: 20;
             width: 100%;
             transition: color 0.9s ease-in-out;
         }
-        body.on-secondary-theme .part1-container,
-        body.on-secondary-theme .hadith-trans,
-        body.on-secondary-theme .blessings-line {
-            color: #f4e2c7;
-        }
-        body.on-secondary-theme .hadith-arabic,
-        body.on-secondary-theme .hosts-names {
-            color: #fbe59c;
-        }
 
-        /* Section 0: Bismillah + Translation + Hadith */
+        /* Section 0: Bismillah + Translation + Hadees Mubarak */
         .bismillah-wrap {
             width: 100%;
             display: flex;
@@ -234,11 +326,12 @@ html_content = """
             display: inline-block;
             font-family: 'Amiri', 'Traditional Arabic', serif;
             font-size: clamp(1.2rem, 6.2vw, 3.3rem);
-            color: #4a2c18;
+            color: #fff3c4;
+            text-shadow: 0 3px 14px rgba(55, 0, 10, 0.50);
             opacity: 0;
             filter: blur(12px);
             transform: translateY(24px);
-            transition: opacity 1.1s ease-out, filter 1.1s ease-out, transform 1.1s ease-out, color 0.9s ease-in-out;
+            transition: opacity 1.1s ease-out, filter 1.1s ease-out, transform 1.1s ease-out;
             line-height: 1.5;
             white-space: nowrap;
             direction: rtl;
@@ -256,6 +349,8 @@ html_content = """
             padding: 0 15px;
             line-height: 1.5;
             font-style: italic;
+            color: #fff8eb;
+            text-shadow: 0 2px 10px rgba(55, 0, 10, 0.45);
             opacity: 0;
             filter: blur(12px);
             transform: translateY(22px);
@@ -279,67 +374,147 @@ html_content = """
         .hadith-arabic {
             font-family: 'Amiri', serif;
             font-size: clamp(1.85rem, 6.5vw, 3.0rem);
-            color: #5c2e14;
+            color: #ffe082;
             margin-bottom: 8px;
             line-height: 1.5;
             direction: rtl;
-            transition: color 0.9s ease-in-out;
+            text-shadow: 0 2px 12px rgba(55, 0, 10, 0.45);
         }
         .hadith-trans {
             font-size: 1.35rem;
             font-style: italic;
-            color: #4a3222;
-            transition: color 0.9s ease-in-out;
+            color: #fff4df;
+            text-shadow: 0 2px 8px rgba(55, 0, 10, 0.40);
         }
 
-        /* Section 1: Ink Spread Hosts & Invitation + Blooming Garden + Left Envelope Tilt-In */
+        /* =========================================================
+           SECTION 1: BARAAT INVITE
+           - Royal Red Curtains + Golden Sparkling Ribbons & Beads
+           - Glowing White-Golden Outlines on Inviting Section Text
+           - Glowing Rose-Red "cordially invited" + White-Golden Outline
+           - BARAAT Centerpiece in Cinzel Decorative + White-Golden Outline
+           - PNG1.png & oillamp.png as in Mehndi card
+           ========================================================= */
+        #sec-baraat-invite {
+            align-items: flex-start;
+            padding-left: 16vw;
+            padding-right: 0;
+        }
+
+        /* Seamlessly Feathered Bright Red Blend Shield */
+        #baraat-brightred-shield {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: calc(100% - var(--lamp-w) * 0.85);
+            z-index: 14;
+            pointer-events: none;
+            background: linear-gradient(to right,
+                #c4122e 0%,
+                #c4122e calc(100% - 150px),
+                rgba(196, 18, 46, 0.85) calc(100% - 90px),
+                rgba(196, 18, 46, 0.30) calc(100% - 35px),
+                transparent 100%
+            );
+            -webkit-mask-image: linear-gradient(to right, black calc(100% - 150px), transparent 100%);
+            mask-image: linear-gradient(to right, black calc(100% - 150px), transparent 100%);
+        }
+
+        #baraat-curtains-canvas,
+        #baraat-ribbons-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        #baraat-curtains-canvas { z-index: 15; }
+        #baraat-ribbons-canvas { z-index: 15; }
+
+        .baraat-left-col {
+            position: relative;
+            z-index: 18;
+            width: calc(100vw - var(--lamp-w) - 18vw);
+            max-width: 560px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
         .ink-spread-anim {
             clip-path: circle(0% at center);
             filter: blur(14px);
             opacity: 0;
             transition: clip-path 1.8s cubic-bezier(0.25, 1, 0.5, 1), filter 1.4s ease-out, opacity 1.1s ease-in;
             padding: 10px 0;
-            max-width: 780px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 18;
+            width: 100%;
+            text-align: center;
         }
+
+        /* Glowing White Text + White-Golden Outlines */
         .sub-header-text {
             font-size: 1.55rem;
-            line-height: 1.7;
+            line-height: 1.75;
             position: relative;
+            color: #ffffff;
+            paint-order: stroke fill;
+            -webkit-text-stroke: 2px rgba(255, 232, 145, 0.94);
+            text-shadow:
+                0 0 8px rgba(255, 255, 255, 0.95),
+                0 0 18px rgba(255, 224, 112, 0.95),
+                0 0 32px rgba(255, 198, 56, 0.75),
+                0 2px 6px rgba(60, 0, 10, 0.45);
         }
-        .blessings-line {
-            font-style: italic;
-            font-size: 1.35rem;
-            color: #6b4c35;
-            margin-bottom: 10px;
-            display: block;
-            transition: color 0.9s ease-in-out;
-        }
-        .hosts-names {
-            font-size: 1.75rem;
+        /* Glowing Rose Red Invitation Phrase + White-Golden Outline */
+        .cordially-inviting-glow {
+            color: #ff033e !important;
             font-weight: 700;
-            color: #5c2e14;
-            display: block;
-            margin: 12px 0;
-            line-height: 1.65;
-            transition: color 0.9s ease-in-out;
-        }
-        .wedding-word {
-            color: #b32428;
-            font-weight: bold;
             font-style: italic;
+            paint-order: stroke fill;
+            -webkit-text-stroke: 2.6px rgba(255, 246, 206, 0.98);
+            text-shadow:
+                0 0 12px rgba(255, 3, 62, 0.95),
+                0 0 24px rgba(255, 224, 130, 0.90),
+                0 0 38px rgba(255, 3, 62, 0.65);
+        }
+
+        .baraat-title {
+            display: block;
+            font-family: 'Cinzel Decorative', 'Berkshire Swash', cursive, serif;
+            font-weight: 900;
+            font-size: clamp(2.6rem, 7.0vw, 4.8rem);
+            color: #540510;
+            letter-spacing: 6px;
+            margin: 16px 0 10px 0;
+            line-height: 1.15;
+            paint-order: stroke fill;
+            -webkit-text-stroke: 3.5px rgba(255, 245, 196, 0.98);
+            text-shadow:
+                0 0 12px rgba(255, 255, 255, 0.95),
+                0 0 24px rgba(255, 220, 105, 0.92),
+                0 3px 10px rgba(45, 0, 8, 0.50);
+        }
+        .of-ellipsis {
+            display: block;
+            font-size: 1.7rem;
+            font-style: italic;
+            color: #ffffff;
+            paint-order: stroke fill;
+            -webkit-text-stroke: 2px rgba(255, 232, 145, 0.94);
+            text-shadow:
+                0 0 8px rgba(255, 255, 255, 0.95),
+                0 0 18px rgba(255, 224, 112, 0.95),
+                0 0 32px rgba(255, 198, 56, 0.75);
         }
 
         /* --- Detailed Blooming Garden Sequence --- */
-        .garden-container { display: flex; justify-content: center; gap: 100px; margin-top: 26px; height: 125px; }
+        .garden-container { display: flex; justify-content: center; gap: 76px; margin-top: 24px; height: 120px; }
         .plant { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
-        .flower { font-size: 5.5rem; display: flex; align-items: center; justify-content: center; }
-        .butterfly { font-size: 2.8rem; position: absolute; bottom: 20px; opacity: 0; transition: bottom 1.5s ease-in-out, opacity 1.5s ease-in-out; z-index: 10; }
+        .flower { font-size: 4.8rem; display: flex; align-items: center; justify-content: center; }
+        .butterfly { font-size: 2.5rem; position: absolute; bottom: 20px; opacity: 0; transition: bottom 1.5s ease-in-out, opacity 1.5s ease-in-out; z-index: 10; }
 
         .visible-ink .ink-spread-anim { opacity: 1; clip-path: circle(150% at center); filter: blur(0px); }
-        .visible-ink .butterfly { bottom: 95px; opacity: 1; transition-delay: 1.8s; animation: hoverfly 2.5s infinite ease-in-out alternate 3.3s; }
+        .visible-ink .butterfly { bottom: 90px; opacity: 1; transition-delay: 1.8s; animation: hoverfly 2.5s infinite ease-in-out alternate 3.3s; }
         .plant.delayed .butterfly { transition-delay: 2.2s; animation-delay: 3.7s; }
 
         .flower-layer-1, .flower-layer-2, .flower-layer-3, .flower-center {
@@ -363,22 +538,43 @@ html_content = """
         @keyframes continuousBloom { 0% { transform: scale(1) rotate(-3deg); } 100% { transform: scale(1.08) rotate(3deg); } }
         @keyframes hoverfly { 0% { transform: translateY(0) translateX(0) rotate(-10deg); } 100% { transform: translateY(-15px) translateX(15px) rotate(15deg); } }
 
-        /* Left Side Envelope (couple1.png) in Inviting Names Section */
-        .couple-photo-wrap-1 {
+        /* oillamp.png */
+        .oillamp-wrap {
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: var(--lamp-w);
+            height: 100%;
+            z-index: 12;
+            pointer-events: none;
+            opacity: 0;
+            transform: translate3d(-100%, 0, 0);
+            will-change: transform, opacity;
+        }
+        .oillamp-wrap .couple-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: right center;
+        }
+
+        /* PNG1.png */
+        .png1-invite-wrap {
             position: absolute;
             left: 0;
             top: 50%;
-            width: 310px;
-            height: 310px;
-            z-index: 14;
+            width: min(290px, 22vw);
+            height: 420px;
+            z-index: 16;
             pointer-events: none;
             opacity: 0;
-            transform: translate3d(-115%, -50%, 0) rotate(20deg);
+            transform: translate3d(-115%, -50%, 0) rotate(-15deg);
             will-change: transform, opacity;
         }
 
         /* =========================================================
-           PART 2 SECTION (Woody Brown Secondary Background)
+           PART 2 SECTION (Dark Red Secondary Theme)
            ========================================================= */
         #part2-section {
             position: relative;
@@ -387,7 +583,7 @@ html_content = """
             color: #fdf5e6;
         }
 
-        /* Section 2: Groom & Bride Names Centered + Left Bouquet + Right Heart Box */
+        /* Section 2: Lineage Section (Name Reveal Animation Removed, Both Pictures Kept) */
         .couple-stage-layout {
             width: 100%;
             display: flex;
@@ -395,7 +591,7 @@ html_content = """
             justify-content: center;
             position: relative;
         }
-        .couple-details {
+        .lineage-details {
             position: relative;
             z-index: 18;
             max-width: 660px;
@@ -403,48 +599,31 @@ html_content = """
             margin: 0 auto;
             opacity: 0;
             filter: blur(12px);
-            transform: translate3d(0, 18px, 0) scale(0.96);
-            transition: opacity 1.3s ease-out, filter 1.3s ease-out, transform 1.3s ease-out;
-            will-change: opacity, transform;
+            transform: translateY(24px);
+            transition: opacity 1.15s ease-out, filter 1.15s ease-out, transform 1.15s ease-out;
         }
-        .couple-details.couple-revealed {
-            opacity: 1;
-            filter: blur(0px);
-            transform: translate3d(0, 0, 0) scale(1);
+        .lineage-label {
+            font-size: 1.55rem;
+            font-style: italic;
+            color: #f4e8d3;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.50);
         }
-        .couple-name-big {
-            font-family: 'Alex Brush', cursive;
-            font-size: clamp(2.9rem, 7.5vw, 4.5rem);
+        .lineage-name {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: clamp(1.65rem, 4.4vw, 2.55rem);
             color: #fbe59c;
-            line-height: 1.15;
+            line-height: 1.35;
             margin: 4px 0;
-            text-shadow: 0 3px 16px rgba(0, 0, 0, 0.55);
+            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.60);
         }
-        .couple-lineage {
-            font-size: 1.3rem;
-            color: #f4e2c7;
-            margin-bottom: 14px;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-        }
-        .couple-with {
+        .lineage-and {
             font-family: 'Great Vibes', cursive;
-            font-size: 2.6rem;
+            font-size: 2.35rem;
             color: #f5d376;
-            margin: 8px 0;
-            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
-        }
-
-        .couple-photo-wrap {
-            position: absolute;
-            right: 0;
-            top: 50%;
-            width: 374px;
-            height: 667px;
-            z-index: 14;
-            pointer-events: none;
-            opacity: 0;
-            transform: translate3d(105%, -50%, 0);
-            will-change: transform, opacity;
+            margin: 6px 0;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.50);
         }
 
         .couple-photo-wrap-2 {
@@ -459,6 +638,18 @@ html_content = """
             transform: translate3d(-115%, -50%, 0) rotate(20deg);
             will-change: transform, opacity;
         }
+        .couple-photo-wrap {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            width: 374px;
+            height: 667px;
+            z-index: 14;
+            pointer-events: none;
+            opacity: 0;
+            transform: translate3d(105%, -50%, 0);
+            will-change: transform, opacity;
+        }
 
         .couple-photo {
             width: 100%;
@@ -470,29 +661,111 @@ html_content = """
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 24px;
+            padding: 20px;
             box-sizing: border-box;
             text-align: center;
             color: #fbe59c;
-            font-size: 1.05rem;
-            line-height: 1.6;
+            font-size: 1rem;
+            line-height: 1.55;
             border-radius: 18px;
-            border: 1.5px dashed rgba(245, 211, 118, 0.45);
-            background: rgba(28, 15, 6, 0.40);
+            border: 1.5px dashed rgba(245, 211, 118, 0.55);
+            background: rgba(46, 3, 9, 0.55);
         }
 
-        /* Section 3: Schedule Table (Desktop keeps 4-column table; Mobile stacks vertically) */
-        .schedule-box {
-            width: 100%;
-            max-width: 820px;
+        /* Section 3: Looking Forward */
+        .looking-forward-box {
+            max-width: 720px;
+            padding: 0 26px;
             margin: 0 auto;
+            opacity: 0;
+            filter: blur(12px);
+            transform: translateY(24px);
+            transition: opacity 1.15s ease-out, filter 1.15s ease-out, transform 1.15s ease-out;
+            line-height: 1.72;
+            font-size: 1.22rem;
+            color: #f4e8d3;
+            position: relative;
+            z-index: 18;
+        }
+        .looking-forward-heading {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.5rem, 6.2vw, 3.2rem);
+            color: #fbe59c;
+            margin: 0 0 14px 0;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+        }
+        .looking-forward-name {
+            font-weight: 600;
+            color: #fff9ed;
+            margin: 3px 0;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.40);
+        }
+
+        /* =========================================================
+           SECTION 4: BARAAT SCHEDULE (PNG2.png 2.5x LARGER Left + Table Right)
+           ========================================================= */
+        #sec-schedule {
+            align-items: flex-end;
+            padding-left: 0;
+            padding-right: 6vw;
+        }
+
+        #schedule-darkred-shield {
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            width: calc(100% - var(--png2-w) * 0.85);
+            z-index: 14;
+            pointer-events: none;
+            background: linear-gradient(to left,
+                #2e0309 0%,
+                #2e0309 calc(100% - 150px),
+                rgba(46, 3, 9, 0.85) calc(100% - 90px),
+                rgba(46, 3, 9, 0.30) calc(100% - 35px),
+                transparent 100%
+            );
+            -webkit-mask-image: linear-gradient(to left, black calc(100% - 150px), transparent 100%);
+            mask-image: linear-gradient(to left, black calc(100% - 150px), transparent 100%);
+            opacity: 0;
+            transition: opacity 1.3s ease-in-out;
+        }
+        body.on-secondary-theme #schedule-darkred-shield {
+            opacity: 1;
+        }
+
+        .png2-schedule-wrap {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: var(--png2-w);
+            height: min(1200px, 92vh);
+            z-index: 12;
+            pointer-events: none;
+            opacity: 0;
+            transform: translate3d(100%, -50%, 0) rotate(12deg);
+            will-change: transform, opacity;
+        }
+        .png2-schedule-wrap .couple-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: left center;
+        }
+
+        .schedule-box {
+            position: relative;
+            z-index: 18;
+            width: calc(100vw - var(--png2-w) - 6vw);
+            max-width: 680px;
+            margin-left: auto;
             opacity: 0; filter: blur(12px); transform: translateY(28px);
             transition: opacity 1.15s ease-out, filter 1.15s ease-out, transform 1.15s ease-out;
-            background: rgba(28, 15, 6, 0.50);
-            padding: 26px 26px 30px 26px;
+            background: rgba(26, 2, 6, 0.72);
+            padding: 26px 24px 30px 24px;
             border-radius: 15px;
             border: 2px dashed rgba(245, 211, 118, 0.65);
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
             box-sizing: border-box;
         }
         .table-slide-bar {
@@ -514,7 +787,7 @@ html_content = """
             height: 44px;
             border-radius: 50%;
             border: 1.5px solid #f5d376;
-            background: rgba(62, 34, 16, 0.90);
+            background: rgba(46, 3, 9, 0.95);
             color: #fbe59c;
             font-size: 1.2rem;
             line-height: 1;
@@ -555,14 +828,14 @@ html_content = """
             -webkit-overflow-scrolling: touch;
             touch-action: pan-x;
         }
-        table { width: 100%; border-collapse: collapse; min-width: 520px; }
+        table { width: 100%; border-collapse: collapse; min-width: 460px; }
         th, td { padding: 15px 12px; text-align: center; border-bottom: 1px solid rgba(253, 245, 230, 0.22); }
         th { font-family: 'Great Vibes', cursive; font-size: 2rem; color: #f5d376; border-bottom: 2px solid rgba(245, 211, 118, 0.55); }
         td { font-size: 1.12rem; color: #fdf5e6; }
         #schedule-table tbody tr:last-child td { border-bottom: none; }
-        .venue-sub { font-size: 0.9rem; color: #e6cfb3; }
+        .venue-sub { font-size: 0.9rem; color: #e2d8c5; }
 
-        /* Section 4: RSVP & Best Compliments + Footer */
+        /* Section 5: RSVP Page + Footer Quote */
         .rsvp-box {
             max-width: 720px;
             margin: 0 auto 6vh auto;
@@ -572,18 +845,18 @@ html_content = """
             transition: opacity 1.15s ease-out, filter 1.15s ease-out, transform 1.15s ease-out;
             line-height: 1.85;
             font-size: 1.25rem;
-            color: #f4e2c7;
+            color: #f4e8d3;
         }
         .rsvp-heading {
             font-family: 'Great Vibes', cursive;
             font-size: 2.5rem;
             color: #f5d376;
             margin: 16px 0 6px 0;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
         }
         .rsvp-detail {
             font-weight: 600;
-            color: #fff8ec;
+            color: #fff9ed;
             margin: 3px 0;
         }
         .rsvp-phone {
@@ -593,15 +866,16 @@ html_content = """
         }
 
         .footer-text {
-            font-size: 1.55rem;
+            font-size: 1.5rem;
             opacity: 0; filter: blur(12px); transform: translateY(24px);
             transition: opacity 1.15s ease-out 0.18s, filter 1.15s ease-out 0.18s, transform 1.15s ease-out 0.18s;
+            padding-bottom: 40px;
             font-style: italic;
             color: #fbe59c;
             font-weight: bold;
             max-width: 750px;
             margin: 0 auto;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
         }
 
         /* --- Interactive Trigger Class (for Garden SVGs) --- */
@@ -624,7 +898,40 @@ html_content = """
            MOBILE & TABLET RESPONSIVENESS
            ========================================= */
         @media (max-width: 960px) {
-            .couple-details {
+            :root {
+                --lamp-w: 48vw;
+                --png2-w: 92vw;
+            }
+            #sec-baraat-invite {
+                padding-left: 5vw;
+            }
+            #baraat-brightred-shield {
+                width: calc(100% - 30vw);
+                -webkit-mask-image: linear-gradient(to right, black calc(100% - 50px), transparent 100%);
+                mask-image: linear-gradient(to right, black calc(100% - 50px), transparent 100%);
+            }
+            .baraat-left-col {
+                width: 65vw;
+                margin-bottom: 16vh;
+            }
+            .oillamp-wrap {
+                right: 0;
+                width: 48vw;
+            }
+            .oillamp-wrap .couple-photo {
+                object-position: right center;
+            }
+            .png1-invite-wrap {
+                top: auto;
+                bottom: 1.5vh;
+                left: 0;
+                width: 42vw;
+                height: auto;
+                aspect-ratio: 3 / 4;
+            }
+
+            /* Section 2 (Lineage + couple2.png & couple.png) */
+            .lineage-details {
                 margin-bottom: 18vh;
             }
             .couple-photo-wrap {
@@ -643,22 +950,37 @@ html_content = """
                 height: auto;
                 aspect-ratio: 3 / 4;
             }
-            .couple-photo-wrap-1 {
-                top: auto;
-                bottom: 2vh;
-                left: 0;
-                width: min(175px, 42vw);
-                height: min(175px, 42vw);
+
+            /* Section 3 (Looking Forward vertical lines) */
+            .gold-vertical-divider.left { left: 12px; }
+            .gold-vertical-divider.right { right: 12px; }
+            .looking-forward-box { padding: 0 22px; }
+
+            /* Section 4 (Schedule + 2.5x Larger PNG2.png) */
+            #sec-schedule {
+                padding-right: 4vw;
+            }
+            #schedule-darkred-shield {
+                width: calc(100% - 45vw);
+            }
+            .png2-schedule-wrap {
+                height: min(650px, 68vh);
+            }
+            .schedule-box {
+                width: 100%;
+                max-width: 760px;
             }
         }
 
         @media (max-width: 768px) {
             .snap-section { padding: 4vh 22px; }
-            .bismillah, .type-fade, .hadith-box, .schedule-box, .rsvp-box, .footer-text {
+            #sec-baraat-invite { padding: 4vh 0 4vh 5vw; }
+            #sec-schedule { padding: 4vh 4vw; }
+
+            .bismillah, .type-fade, .hadith-box, .lineage-details, .looking-forward-box, .schedule-box, .rsvp-box, .footer-text {
                 filter: blur(5px);
             }
-            .couple-details {
-                filter: blur(6px);
+            .lineage-details {
                 padding: 6px 10px;
                 margin-bottom: 20vh;
             }
@@ -668,34 +990,46 @@ html_content = """
 
             .type-fade { font-size: 1.35rem !important; margin-bottom: 4.5vh; }
             .hadith-trans { font-size: 1.15rem; }
-            .sub-header-text { font-size: 1.22rem; }
-            .blessings-line { font-size: 1.15rem; }
-            .hosts-names { font-size: 1.35rem; }
-            .flower { font-size: 4.5rem; }
-            .butterfly { font-size: 2.2rem; }
-            .garden-container { gap: 40px; height: 100px; }
+            .sub-header-text {
+                font-size: 1.05rem;
+                line-height: 1.55;
+                -webkit-text-stroke: 1.3px rgba(255, 232, 145, 0.94);
+            }
+            .cordially-inviting-glow {
+                -webkit-text-stroke: 1.6px rgba(255, 246, 206, 0.98);
+            }
+            .baraat-title {
+                font-size: clamp(2.0rem, 8.5vw, 2.7rem);
+                letter-spacing: 3px;
+                margin: 12px 0 6px 0;
+                -webkit-text-stroke: 2.5px rgba(255, 245, 196, 0.98);
+            }
+            .of-ellipsis {
+                font-size: 1.15rem;
+                -webkit-text-stroke: 1.3px rgba(255, 232, 145, 0.94);
+            }
+            .garden-container { gap: 18px; height: 82px; margin-top: 14px; }
+            .flower { font-size: 3.2rem; }
+            .butterfly { font-size: 1.7rem; }
+            .visible-ink .butterfly { bottom: 62px; }
 
-            .couple-name-big { font-size: clamp(2.4rem, 9vw, 3.3rem); }
-            .couple-lineage { font-size: 1.02rem; margin-bottom: 8px; }
-            .couple-with { font-size: 2rem; margin: 4px 0; }
-            .couple-photo-wrap {
-                bottom: -4vh;
-                width: min(215px, 54vw);
-            }
-            .couple-photo-wrap-2 {
-                bottom: 2vh;
-                width: min(180px, 45vw);
-            }
-            .couple-photo-wrap-1 {
-                bottom: 1.5vh;
-                width: min(160px, 40vw);
-                height: min(160px, 40vw);
-            }
+            .lineage-label { font-size: 1.2rem; }
+            .lineage-name { font-size: clamp(1.35rem, 5.2vw, 1.85rem); }
+            .lineage-and { font-size: 1.9rem; }
+            .couple-photo-wrap { bottom: -4vh; width: min(215px, 54vw); }
+            .couple-photo-wrap-2 { bottom: 1.5vh; width: min(170px, 42vw); }
 
-            /* --- DEDICATED MOBILE SCHEDULE UI (Stacked Top-to-Bottom, Separated by Line!) --- */
+            .looking-forward-box {
+                font-size: 1.06rem;
+                line-height: 1.62;
+                padding: 0 18px;
+            }
+            .gold-vertical-divider.left { left: 10px; }
+            .gold-vertical-divider.right { right: 10px; }
+
+            /* --- DEDICATED MOBILE SCHEDULE UI --- */
             .schedule-box {
-                padding: 18px 18px;
-                max-width: 92vw;
+                padding: 16px 12px;
             }
             .table-slide-bar,
             .table-slide-bar.needs-scroll {
@@ -718,48 +1052,33 @@ html_content = """
                 display: none;
             }
             #schedule-table tbody tr {
-                padding: 16px 4px;
-                border-bottom: 1.5px solid rgba(245, 211, 118, 0.45);
-            }
-            #schedule-table tbody tr:first-child {
-                padding-top: 4px;
-            }
-            #schedule-table tbody tr:last-child {
-                border-bottom: none;
-                padding-bottom: 4px;
+                padding: 4px 2px;
             }
             #schedule-table tbody td {
                 border-bottom: none !important;
                 padding: 3px 0;
                 text-align: center;
             }
-            /* Event Name at Top */
             #schedule-table tbody td:nth-child(1) {
-                font-size: 1.35rem;
-                letter-spacing: 2px;
-                color: #f5d376;
-                margin-bottom: 4px;
+                font-size: 1.25rem;
+                letter-spacing: 1.5px;
+                color: #fbe59c;
+                margin-bottom: 6px;
             }
-            /* Date Below */
             #schedule-table tbody td:nth-child(2) {
-                font-size: 1.02rem;
+                font-size: 0.94rem;
                 color: #fdf5e6;
             }
-            /* Time Below */
             #schedule-table tbody td:nth-child(3) {
-                font-size: 1.02rem;
+                font-size: 0.94rem;
                 font-weight: 600;
-                color: #fbe59c;
+                color: #f5d376;
             }
-            /* Venue Below */
             #schedule-table tbody td:nth-child(4) {
-                font-size: 0.96rem;
-                color: #f4e2c7;
-                line-height: 1.45;
-                margin-top: 2px;
-            }
-            .venue-sub {
-                font-size: 0.85rem;
+                font-size: 0.88rem;
+                color: #f4e8d3;
+                line-height: 1.4;
+                margin-top: 3px;
             }
 
             .rsvp-box { font-size: 1.1rem; }
@@ -770,21 +1089,18 @@ html_content = """
 
         @media (max-width: 480px) {
             .type-fade { font-size: 1.2rem !important; }
-            .sub-header-text { font-size: 1.1rem; }
-            .hosts-names { font-size: 1.2rem; }
-            .garden-container { gap: 20px; }
-            .couple-photo-wrap {
-                bottom: -4vh;
-                width: min(195px, 52vw);
-            }
-            .couple-photo-wrap-2 {
-                bottom: 1vh;
-                width: min(165px, 44vw);
-            }
-            .couple-photo-wrap-1 {
-                bottom: 1vh;
-                width: min(145px, 38vw);
-                height: min(145px, 38vw);
+            .sub-header-text { font-size: 0.96rem; }
+            .baraat-title { font-size: 1.85rem; letter-spacing: 2px; }
+            .garden-container { gap: 14px; height: 74px; }
+            .flower { font-size: 2.8rem; }
+            .butterfly { font-size: 1.5rem; }
+            .png1-invite-wrap { width: 40vw; }
+            .couple-photo-wrap { width: min(195px, 52vw); }
+            .couple-photo-wrap-2 { width: min(155px, 40vw); }
+            .looking-forward-box {
+                font-size: 0.98rem;
+                line-height: 1.55;
+                padding: 0 16px;
             }
         }
     </style>
@@ -804,12 +1120,12 @@ html_content = """
       </defs>
     </svg>
 
-    <!-- Woody Brown Secondary Theme Backdrop -->
+    <!-- Primary Bright Red Backdrop + Dark Red Secondary Theme Backdrop -->
+    <div id="primary-theme-backdrop"></div>
     <div id="secondary-theme-backdrop"></div>
 
-    <!-- 60fps Pre-Baked Canvases: Background Sprites + Mid Behind-Text Bird Flock + Foreground Cannons -->
+    <!-- 60fps Pre-Baked Canvases: Background Sprites + Foreground Cannons -->
     <canvas id="bg-decor-canvas" class="decor-canvas"></canvas>
-    <canvas id="mid-birds-canvas" class="decor-canvas"></canvas>
     <canvas id="fg-decor-canvas" class="decor-canvas"></canvas>
 
     <!-- Red Glossy Silky Cloth Curtains -->
@@ -821,9 +1137,9 @@ html_content = """
     <!-- Website Content -->
     <div class="content" id="main-content">
 
-       <!-- PART 1: White Primary Theme -->
+       <!-- PART 1: Bright Red Primary Theme -->
        <div id="part1-wrapper" class="part1-container">
-           <!-- SECTION 0: Bismillah + Translation + Hadith -->
+           <!-- SECTION 0: Bismillah + Translation + Hadees Mubarak -->
            <section id="sec-bismillah" class="snap-section">
                <div class="bismillah-wrap">
                    <div class="bismillah obs fade-up">۞بِسْـــمِ اللّٰهِ الرَّحْمٰـــنِ الرَّحِيْـــمِ۞</div>
@@ -835,22 +1151,36 @@ html_content = """
                    <div class="hadith-arabic">النِّكَاحُ مِنْ سُنَّتِي</div>
                    <div class="hadith-trans">"Nikah is my Sunnah" — (Sahih Muslim)</div>
                </div>
+
+               <div class="gold-section-divider"></div>
            </section>
 
-           <!-- SECTION 1: Inviting People's Names + Blooming Garden + Left Envelope (couple1.png) -->
-           <section id="sec-hosts" class="snap-section">
-               <div class="obs ink-trigger" style="width: 100%; display: flex; align-items: center; justify-content: center;">
+           <!-- SECTION 1: Baraat Invite -->
+           <section id="sec-baraat-invite" class="snap-section">
+               <!-- oillamp.png in 30% right area, sliding out rightward from behind Bright Red shield -->
+               <div id="oillamp-wrap" class="oillamp-wrap">
+                   __OIL_LAMP_HTML__
+               </div>
+
+               <!-- Seamlessly Feathered Bright Red Shield covering left of oillamp.png -->
+               <div id="baraat-brightred-shield"></div>
+
+               <!-- Royal Red Silky Curtains + Golden Sparkling Ribbons & Beads -->
+               <canvas id="baraat-curtains-canvas"></canvas>
+               <canvas id="baraat-ribbons-canvas"></canvas>
+
+               <!-- PNG1.png sliding in from LEFT side with dynamic rotating tilt entrance -->
+               <div id="png1-wrap" class="png1-invite-wrap">
+                   __PNG1_HTML__
+               </div>
+
+               <!-- Left-side Glowing White-Golden Outlined Invitation Text -->
+               <div class="baraat-left-col obs ink-trigger">
                    <div class="ink-spread-anim">
                        <div class="sub-header-text">
-                           <span class="blessings-line">With the blessings of Almighty Allah,</span>
-                           <span class="hosts-names">
-                               Mr. Ahmer Mukhtar (Late)<br>
-                               Mrs. Mehnaz Ahmer<br>
-                               Mr. Ali Ahmer<br>
-                               Mr. Umer Mukhtar
-                           </span>
-                           cordially request the pleasure of your company<br>
-                           at the <span class="wedding-word">wedding</span> ceremonies of their beloved daughter &amp; sister
+                           You are <span class="cordially-inviting-glow">cordially invited</span> to the event of
+                           <span class="baraat-title">BARAAT</span>
+                           <span class="of-ellipsis">of...</span>
                        </div>
 
                        <div class="garden-container">
@@ -900,7 +1230,7 @@ html_content = """
                                </div>
                                <div class="flower">
                                    <span class="interactive-emoji">
-                                       <svg viewBox="0 0 32 32" width="1em" height="1em" fill="#ff033e" style="overflow: visible;">
+                                       <svg viewBox="0 0 32 32" width="1em" height="1em" fill="#ffe07d" style="overflow: visible;">
                                            <g class="flower-layer-1" stroke="#ffffff" stroke-width="0.5">
                                                <path d="M 16 16 C 4 10 6 -2 16 2 C 26 -2 28 10 16 16 Z" fill="currentColor"/>
                                                <path d="M 16 16 C 4 10 6 -2 16 2 C 26 -2 28 10 16 16 Z" transform="rotate(72 16 16)" fill="currentColor"/>
@@ -923,7 +1253,7 @@ html_content = """
                                                <path d="M 16 16 C 10 14 11 6 16 8 C 21 6 22 14 16 16 Z" transform="rotate(288 16 16)" />
                                            </g>
                                            <g class="flower-center">
-                                               <circle cx="16" cy="16" r="3" fill="#ffd700" />
+                                               <circle cx="16" cy="16" r="3" fill="#b31b34" />
                                                <circle cx="16" cy="16" r="1.5" fill="#fff" opacity="0.8"/>
                                            </g>
                                        </svg>
@@ -933,35 +1263,62 @@ html_content = """
                        </div>
                    </div>
                </div>
-               <div id="couple-photo-wrap-1" class="couple-photo-wrap-1">
-                   __COUPLE_PHOTO_1_HTML__
-               </div>
+
+               <div class="gold-section-divider"></div>
            </section>
        </div>
 
-       <!-- PART 2: Woody Brown Secondary Theme -->
+       <!-- PART 2: Dark Red Secondary Theme -->
        <div id="part2-section">
-           <!-- SECTION 2: Centered Groom & Bride Names + Left Bouquet (60deg) + Right Heart Box -->
-           <section id="sec-couple" class="snap-section">
+           <!-- SECTION 2: Lineage (No Name Reveal Pop-up, Separate Lines + Both Pictures Kept) -->
+           <section id="sec-lineage" class="snap-section">
                <div id="couple-stage-wrap" class="couple-stage-layout">
-                   <div id="couple-details" class="couple-details obs">
-                       <div class="couple-name-big">Mr. Asad Arsal</div>
-                       <div class="couple-lineage">S/O Mr. Arsal Bhatti</div>
-                       <div class="couple-with">with</div>
-                       <div class="couple-name-big">Ms. Rimsha Fatima</div>
-                       <div class="couple-lineage">D/O Mr. Ahmer Mukhtar (Late)</div>
+                   <div id="lineage-details" class="lineage-details obs fade-up">
+                       <div class="lineage-label">Daughter of</div>
+                       <div class="lineage-name">Haji Mukhtar Ahmed (Late)</div>
+                       <div class="lineage-and">and</div>
+                       <div class="lineage-name">Mr. Ahmed Mukhtar (Late)</div>
                    </div>
                </div>
                <div id="couple-photo-wrap-2" class="couple-photo-wrap-2">
-                   __COUPLE_PHOTO_2_HTML__
+                   __COUPLE2_HTML__
                </div>
                <div id="couple-photo-wrap" class="couple-photo-wrap">
-                   __COUPLE_PHOTO_HTML__
+                   __COUPLE_HTML__
                </div>
+
+               <div class="gold-section-divider"></div>
            </section>
 
-           <!-- SECTION 3: Schedule Table (Horizontal on Laptop, Stacked Cards on Mobile) -->
+           <!-- SECTION 3: Looking Forward (Boundaried Left & Right with Vertical Golden Lines + Emblem) -->
+           <section id="sec-looking-forward" class="snap-section">
+               <div class="gold-vertical-divider left"></div>
+               <div class="gold-vertical-divider right"></div>
+
+               <div class="looking-forward-box obs fade-up">
+                   <div class="looking-forward-heading">Looking Forward:</div>
+                   <div class="looking-forward-name">M. Ali Ahmer</div>
+                   <div class="looking-forward-name">M. Umer Mukhtar</div>
+                   <div class="looking-forward-name">M. Abdul Rashid Afzal</div>
+                   <div class="looking-forward-name">M. Ghulam Dastageer Chohan</div>
+                   <div class="looking-forward-name">M. Amjad Chohan</div>
+                   <div class="looking-forward-name">M. Asif Mukhtar</div>
+                   <div class="looking-forward-name">M. Shahbaz Rashid</div>
+                   <div class="looking-forward-name">M. Farooq Arshad</div>
+                   <div class="looking-forward-name">M. Ahsan Rashid</div>
+               </div>
+
+               <div class="gold-section-divider"></div>
+           </section>
+
+           <!-- SECTION 4: Baraat Schedule (PNG2.png 2.5x LARGER Left Behind Feathered Shield + Schedule Table Right!) -->
            <section id="sec-schedule" class="snap-section">
+               <div id="png2-wrap" class="png2-schedule-wrap">
+                   __PNG2_HTML__
+               </div>
+               <!-- Seamlessly Feathered Dark Red Shield -->
+               <div id="schedule-darkred-shield"></div>
+
                <div class="schedule-box obs fade-up">
                    <div id="table-slide-bar" class="table-slide-bar">
                        <button id="slide-left-btn" class="slide-arrow-btn at-edge" type="button" aria-label="Slide table left" onclick="slideSchedule(-180, event)">◀</button>
@@ -975,12 +1332,6 @@ html_content = """
                            </thead>
                            <tbody>
                                <tr>
-                                   <td><b>MEHNDI</b></td>
-                                   <td>Thursday, 24th December 2026</td>
-                                   <td>6:00 PM</td>
-                                   <td>Farid Town, Sahiwal</td>
-                               </tr>
-                               <tr>
                                    <td><b>BARAAT</b></td>
                                    <td>Friday, 25th December 2026</td>
                                    <td>12:00 PM</td>
@@ -990,9 +1341,11 @@ html_content = """
                        </table>
                    </div>
                </div>
+
+               <div class="gold-section-divider"></div>
            </section>
 
-           <!-- SECTION 4: RSVP + Best Compliments + Closing Quote -->
+           <!-- SECTION 5: RSVP Page + Footer Quote -->
            <section id="sec-rsvp" class="snap-section">
                <div class="rsvp-box obs fade-up">
                    <div class="rsvp-heading">RSVP:</div>
@@ -1012,15 +1365,22 @@ html_content = """
 
     <script>
         // ============================================================
-        // 1. PER-PIXEL GLOSSY SILK CURTAIN (Overscanned, Pure Red Silk)
+        // 0. SHARED FLAGS & CONSTANTS
         // ============================================================
-        const curtainWrapper = document.getElementById('curtain-wrapper');
-        const curtainCanvas = document.getElementById('curtain-canvas');
-
+        const isMobile = window.innerWidth <= 768;
         let cW = 0, cH = 0, cDpr = 1;
         let isCurtainOpening = false;
         let isCurtainDone = false;
         let curtainOpenTime = 0;
+        let currentPhoto1P = 0; // Section 1: oillamp.png + PNG1.png + Royal Red Curtains & Golden Ribbons
+        let currentPhoto2P = 0; // Section 2: couple2.png + couple.png
+        let currentPhoto3P = 0; // Section 4: PNG2.png (2.5x larger)
+
+        // ============================================================
+        // 1. PER-PIXEL GLOSSY SILK CURTAIN (Opening)
+        // ============================================================
+        const curtainWrapper = document.getElementById('curtain-wrapper');
+        const curtainCanvas = document.getElementById('curtain-canvas');
 
         function easeInOutCubic(t) {
             return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -1319,7 +1679,7 @@ html_content = """
             document.fonts.ready.then(fitBismillah);
         }
 
-        function applyGoldBorderToImage(imgId) {
+        function applyGoldBorderToImage(imgId, allowEdgeToEdgeCover) {
             const img = document.getElementById(imgId);
             if (!img || img.dataset.goldBorderApplied) return;
 
@@ -1328,6 +1688,18 @@ html_content = """
                 const origW = img.naturalWidth;
                 const origH = img.naturalHeight;
                 if (!origW || !origH) return;
+
+                if (allowEdgeToEdgeCover) {
+                    const testCanvas = document.createElement('canvas');
+                    testCanvas.width = 4; testCanvas.height = 4;
+                    const tCtx = testCanvas.getContext('2d');
+                    tCtx.drawImage(img, 0, 0, 4, 4);
+                    const px = tCtx.getImageData(0, 0, 1, 1).data;
+                    if (px[3] > 235) {
+                        img.dataset.goldBorderApplied = '1';
+                        return;
+                    }
+                }
 
                 const maxCanvasW = 720;
                 const downScale = origW > maxCanvasW ? (maxCanvasW / origW) : 1;
@@ -1346,11 +1718,11 @@ html_content = """
                 gsCtx.globalCompositeOperation = 'source-in';
 
                 const grad = gsCtx.createLinearGradient(0, 0, cw, ch);
-                grad.addColorStop(0.0, '#fff3b8');
-                grad.addColorStop(0.28, '#d4af37');
-                grad.addColorStop(0.55, '#fbe59c');
-                grad.addColorStop(0.80, '#b8860b');
-                grad.addColorStop(1.0, '#f5d376');
+                grad.addColorStop(0.0, '#fff9d6');
+                grad.addColorStop(0.28, '#e6be4c');
+                grad.addColorStop(0.55, '#fff0b3');
+                grad.addColorStop(0.80, '#a8791a');
+                grad.addColorStop(1.0, '#ffe680');
                 gsCtx.fillStyle = grad;
                 gsCtx.fillRect(0, 0, cw, ch);
 
@@ -1371,7 +1743,7 @@ html_content = """
                 oCtx.restore();
 
                 oCtx.save();
-                oCtx.shadowColor = 'rgba(251, 229, 156, 0.42)';
+                oCtx.shadowColor = 'rgba(255, 240, 178, 0.45)';
                 oCtx.shadowBlur = Math.max(3, (w / 360) * 4);
                 for (let i = 0; i < steps; i++) {
                     const ang = (i * Math.PI * 2) / steps;
@@ -1396,24 +1768,434 @@ html_content = """
                 img.addEventListener('load', process, { once: true });
             }
         }
-        applyGoldBorderToImage('couple-photo-img');
-        applyGoldBorderToImage('couple-photo-img-1');
-        applyGoldBorderToImage('couple-photo-img-2');
+        applyGoldBorderToImage('oillamp-img', true);
+        applyGoldBorderToImage('png1-img', false);
+        applyGoldBorderToImage('couple2-img', false);
+        applyGoldBorderToImage('couple-img', false);
+        applyGoldBorderToImage('png2-img', false);
 
         // ============================================================
-        // 3. 60FPS SIDE-FRAMED PARALLAX + REALISTIC GRAVITY CELEBRATION
+        // 3. ROYAL RED CURTAINS + GOLDEN SPARKLING RIBBONS & BEADS
+        //    (Limited to 50% of Mobile Screen, Draped Behind Text!)
+        // ============================================================
+        const baraatSecEl = document.getElementById('sec-baraat-invite');
+        const baraatCurtainCanvas = document.getElementById('baraat-curtains-canvas');
+        const baraatRibbonsCanvas = document.getElementById('baraat-ribbons-canvas');
+        const rbCtx = baraatRibbonsCanvas.getContext('2d');
+        let mcW = 0, mcH = 0, mcDpr = 1;
+
+        const mGl = baraatCurtainCanvas.getContext('webgl', { alpha: true, antialias: true })
+                 || baraatCurtainCanvas.getContext('experimental-webgl', { alpha: true, antialias: true });
+
+        let mGlState = null;
+        if (mGl) {
+            const mVs = `
+                attribute vec2 a_pos;
+                attribute vec2 a_uv;
+                attribute vec2 a_meta;
+                varying vec2 v_uv;
+                varying vec2 v_meta;
+                void main() {
+                    gl_Position = vec4(a_pos, 0.0, 1.0);
+                    v_uv = a_uv;
+                    v_meta = a_meta;
+                }
+            `;
+            const mFs = `
+                precision mediump float;
+                varying vec2 v_uv;
+                varying vec2 v_meta;
+                uniform float u_time;
+                uniform float u_alpha;
+
+                void main() {
+                    float u = clamp(v_uv.x, 0.0, 1.0);
+                    float v = clamp(v_uv.y, 0.0, 1.0);
+                    float stripIdx = v_meta.x;
+                    float ease = v_meta.y;
+
+                    float foldPhase = u * 2.5 * 6.2831853
+                                    + sin(v * 3.4 - u_time * 1.35 + stripIdx * 1.1) * 0.45
+                                    + ease * 1.6 * u;
+
+                    float slope = cos(foldPhase);
+                    float ridge = sin(foldPhase);
+
+                    float stageGlow = 0.85 + 0.20 * exp(-pow((v - 0.36) * 1.8, 2.0));
+                    float hemShadow = 1.0 - 0.22 * pow(v, 1.8);
+                    float vLight = stageGlow * hemShadow;
+
+                    float sharpSpec = pow(max(0.0, slope), 6.5);
+                    float broadSheen = pow(max(0.0, slope), 2.0);
+                    float rimSheen = pow(1.0 - abs(slope), 3.0) * 0.20;
+                    float valleyShadow = pow(max(0.0, -slope), 1.45);
+                    float weave = 0.975 + 0.025 * sin(u * 240.0 + v * 65.0) * sin(v * 300.0);
+
+                    // 4 layered Royal Red silk strips with rich crimson & burgundy depth
+                    vec3 baseCol;
+                    if (stripIdx < 0.5) {
+                        baseCol = vec3(0.46, 0.02, 0.07); // Deep Royal Crimson
+                    } else if (stripIdx < 1.5) {
+                        baseCol = vec3(0.56, 0.03, 0.09); // Rich Ruby Red
+                    } else if (stripIdx < 2.5) {
+                        baseCol = vec3(0.38, 0.01, 0.05); // Imperial Burgundy
+                    } else {
+                        baseCol = vec3(0.51, 0.02, 0.08); // Royal Velvet Red
+                    }
+
+                    vec3 shadowCol = vec3(0.30, 0.015, 0.04);
+                    vec3 sheenCol  = vec3(0.28, 0.05, 0.09);
+                    vec3 specCol   = vec3(0.40, 0.20, 0.23);
+
+                    vec3 silkCol = baseCol
+                                 - valleyShadow * shadowCol
+                                 + broadSheen * sheenCol
+                                 + rimSheen * (sheenCol * 0.9)
+                                 + sharpSpec * specCol
+                                 + max(0.0, ridge) * 0.04 * sheenCol;
+
+                    vec3 finalCol = silkCol * vLight * weave;
+                    gl_FragColor = vec4(clamp(finalCol, 0.0, 1.0), u_alpha);
+                }
+            `;
+
+            function mCompile(type, src) {
+                const s = mGl.createShader(type);
+                mGl.shaderSource(s, src);
+                mGl.compileShader(s);
+                return s;
+            }
+
+            const mProg = mGl.createProgram();
+            mGl.attachShader(mProg, mCompile(mGl.VERTEX_SHADER, mVs));
+            mGl.attachShader(mProg, mCompile(mGl.FRAGMENT_SHADER, mFs));
+            mGl.linkProgram(mProg);
+            mGl.useProgram(mProg);
+
+            const M_COLS = 12;
+            const M_ROWS = 22;
+            const mVertsPerStrip = (M_COLS + 1) * (M_ROWS + 1);
+            const mTotalVerts = mVertsPerStrip * 4;
+            const mVertexData = new Float32Array(mTotalVerts * 6);
+
+            const mIndices = [];
+            for (let k = 0; k < 4; k++) {
+                const base = k * mVertsPerStrip;
+                for (let i = 0; i < M_COLS; i++) {
+                    for (let j = 0; j < M_ROWS; j++) {
+                        const v00 = base + i * (M_ROWS + 1) + j;
+                        const v10 = base + (i + 1) * (M_ROWS + 1) + j;
+                        const v01 = v00 + 1;
+                        const v11 = v10 + 1;
+                        mIndices.push(v00, v10, v11, v00, v11, v01);
+                    }
+                }
+            }
+
+            const mVbo = mGl.createBuffer();
+            mGl.bindBuffer(mGl.ARRAY_BUFFER, mVbo);
+            mGl.bufferData(mGl.ARRAY_BUFFER, mVertexData.byteLength, mGl.DYNAMIC_DRAW);
+
+            const mIbo = mGl.createBuffer();
+            mGl.bindBuffer(mGl.ELEMENT_ARRAY_BUFFER, mIbo);
+            mGl.bufferData(mGl.ELEMENT_ARRAY_BUFFER, new Uint16Array(mIndices), gl.STATIC_DRAW);
+
+            const maPos = mGl.getAttribLocation(mProg, 'a_pos');
+            const maUv = mGl.getAttribLocation(mProg, 'a_uv');
+            const maMeta = mGl.getAttribLocation(mProg, 'a_meta');
+            mGl.enableVertexAttribArray(maPos);
+            mGl.enableVertexAttribArray(maUv);
+            mGl.enableVertexAttribArray(maMeta);
+            mGl.vertexAttribPointer(maPos, 2, mGl.FLOAT, false, 24, 0);
+            mGl.vertexAttribPointer(maUv, 2, mGl.FLOAT, false, 24, 8);
+            mGl.vertexAttribPointer(maMeta, 2, mGl.FLOAT, false, 24, 16);
+
+            mGl.enable(mGl.BLEND);
+            mGl.blendFunc(mGl.SRC_ALPHA, mGl.ONE_MINUS_SRC_ALPHA);
+
+            mGlState = {
+                M_COLS, M_ROWS, mVertexData,
+                indexCount: mIndices.length,
+                uTime: mGl.getUniformLocation(mProg, 'u_time'),
+                uAlpha: mGl.getUniformLocation(mProg, 'u_alpha')
+            };
+        }
+
+        const mCtx2D = !mGlState ? baraatCurtainCanvas.getContext('2d') : null;
+        const ROYAL_RED_2D_PAL = [
+            { s: [68, 2, 10], m: [118, 6, 18], h: [168, 22, 38], p: [222, 82, 98] },
+            { s: [82, 4, 12], m: [142, 8, 24], h: [192, 30, 48], p: [238, 98, 114] },
+            { s: [56, 1, 8],  m: [98, 4, 14],  h: [146, 18, 32], p: [204, 68, 84] },
+            { s: [74, 3, 11], m: [130, 7, 21], h: [180, 26, 44], p: [228, 90, 106] }
+        ];
+
+        function resizeBaraatCurtainCanvas() {
+            if (!baraatSecEl) return;
+            mcW = baraatSecEl.clientWidth || window.innerWidth;
+            mcH = baraatSecEl.clientHeight || window.innerHeight;
+            mcDpr = isMobile ? Math.min(window.devicePixelRatio || 1, 1.25) : Math.min(window.devicePixelRatio || 1, 2);
+
+            baraatCurtainCanvas.width = Math.floor(mcW * mcDpr);
+            baraatCurtainCanvas.height = Math.floor(mcH * mcDpr);
+            baraatRibbonsCanvas.width = Math.floor(mcW * mcDpr);
+            baraatRibbonsCanvas.height = Math.floor(mcH * mcDpr);
+
+            if (mGlState) {
+                mGl.viewport(0, 0, baraatCurtainCanvas.width, baraatCurtainCanvas.height);
+            } else if (mCtx2D) {
+                mCtx2D.setTransform(mcDpr, 0, 0, mcDpr, 0, 0);
+            }
+            rbCtx.setTransform(mcDpr, 0, 0, mcDpr, 0, 0);
+        }
+        resizeBaraatCurtainCanvas();
+
+        function drawSparkleStar(ctx, x, y, r, alpha) {
+            if (alpha <= 0.03) return;
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.translate(x, y);
+            ctx.fillStyle = '#fff9d6';
+            ctx.beginPath();
+            ctx.moveTo(0, -r);
+            ctx.quadraticCurveTo(0, 0, r, 0);
+            ctx.quadraticCurveTo(0, 0, 0, r);
+            ctx.quadraticCurveTo(0, 0, -r, 0);
+            ctx.quadraticCurveTo(0, 0, 0, -r);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawGoldenBead(ctx, x, y, r) {
+            ctx.save();
+            const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
+            g.addColorStop(0.0, '#ffffff');
+            g.addColorStop(0.35, '#ffe885');
+            g.addColorStop(0.75, '#d4af37');
+            g.addColorStop(1.0, '#8a620a');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function renderBaraatCurtains(timeSec, dropProgress) {
+            rbCtx.clearRect(0, 0, mcW, mcH);
+
+            if (dropProgress <= 0.004) {
+                if (mGlState) {
+                    mGl.clearColor(0, 0, 0, 0);
+                    mGl.clear(mGl.COLOR_BUFFER_BIT);
+                } else if (mCtx2D) {
+                    mCtx2D.clearRect(0, 0, mcW, mcH);
+                }
+                return;
+            }
+
+            // Limit Royal Red curtains strictly to <= 50% of mobile screen, 28% on desktop
+            const totalBandW = mcW <= 768 ? mcW * 0.465 : mcW * 0.28;
+            const stripW = (totalBandW / 4) * 1.15;
+
+            function getStripPt(k, u, v, localP, ease, baseX, fullH, curDropY) {
+                const breeze = Math.sin(v * 3.6 - timeSec * 1.35 + k * 1.1 + u * 2.5) * (2.5 + 6.5 * v);
+                const dropWave = Math.sin(v * Math.PI * 2.0 - localP * 6.0) * Math.sin(ease * Math.PI) * 12.0 * v;
+                const gather = 1.0 - (1.0 - ease) * 0.16 * v;
+                let x = baseX + u * stripW * gather + breeze + dropWave;
+                if (mcW <= 768) x = Math.min(x, mcW * 0.50);
+                const y = curDropY + v * fullH + Math.sin(u * 2.5 * Math.PI * 2.0) * 3.0 * v;
+                return { x, y };
+            }
+
+            if (mGlState) {
+                const { M_COLS, M_ROWS, mVertexData, indexCount, uTime, uAlpha } = mGlState;
+                let idx = 0;
+
+                for (let k = 0; k < 4; k++) {
+                    const localP = clamp01((dropProgress - k * 0.075) / 0.775);
+                    const ease = easeInOutCubic(localP);
+                    const baseX = k * (totalBandW / 4) - 4;
+                    const fullH = mcH * (0.94 - k * 0.055);
+                    const curDropY = -fullH * (1.0 - ease);
+
+                    for (let i = 0; i <= M_COLS; i++) {
+                        const u = i / M_COLS;
+                        for (let j = 0; j <= M_ROWS; j++) {
+                            const v = j / M_ROWS;
+                            const pt = getStripPt(k, u, v, localP, ease, baseX, fullH, curDropY);
+                            mVertexData[idx++] = (pt.x / mcW) * 2.0 - 1.0;
+                            mVertexData[idx++] = 1.0 - (pt.y / mcH) * 2.0;
+                            mVertexData[idx++] = u;
+                            mVertexData[idx++] = v;
+                            mVertexData[idx++] = k;
+                            mVertexData[idx++] = ease;
+                        }
+                    }
+                }
+
+                mGl.clearColor(0, 0, 0, 0);
+                mGl.clear(mGl.COLOR_BUFFER_BIT);
+                mGl.uniform1f(uTime, timeSec);
+                mGl.uniform1f(uAlpha, Math.min(0.95, dropProgress * 1.3));
+                mGl.bufferSubData(mGl.ARRAY_BUFFER, 0, mVertexData);
+                mGl.drawElements(mGl.TRIANGLES, indexCount, mGl.UNSIGNED_SHORT, 0);
+            } else if (mCtx2D) {
+                mCtx2D.clearRect(0, 0, mcW, mcH);
+                const ROWS = 18;
+                for (let k = 0; k < 4; k++) {
+                    const localP = clamp01((dropProgress - k * 0.075) / 0.775);
+                    const ease = easeInOutCubic(localP);
+                    if (ease <= 0.005) continue;
+                    const baseX = k * (totalBandW / 4) - 4;
+                    const fullH = mcH * (0.94 - k * 0.055);
+                    const curDropY = -fullH * (1.0 - ease);
+                    const pal = ROYAL_RED_2D_PAL[k];
+                    mCtx2D.save();
+                    mCtx2D.globalAlpha = Math.min(0.95, ease * 1.25);
+                    for (let j = 0; j < ROWS; j++) {
+                        const v0 = j / ROWS, v1 = (j + 1) / ROWS;
+                        const p0L = getStripPt(k, 0, v0, localP, ease, baseX, fullH, curDropY);
+                        const p0R = getStripPt(k, 1, v0, localP, ease, baseX, fullH, curDropY);
+                        const p1L = getStripPt(k, 0, v1, localP, ease, baseX, fullH, curDropY);
+                        const p1R = getStripPt(k, 1, v1, localP, ease, baseX, fullH, curDropY);
+                        if (p1L.y < -4 || p0L.y > mcH + 4) continue;
+                        const grad = mCtx2D.createLinearGradient(p0L.x, p0L.y, p0R.x, p0R.y);
+                        grad.addColorStop(0.0, `rgb(${pal.s[0]},${pal.s[1]},${pal.s[2]})`);
+                        grad.addColorStop(0.25, `rgb(${pal.m[0]},${pal.m[1]},${pal.m[2]})`);
+                        grad.addColorStop(0.45, `rgb(${pal.h[0]},${pal.h[1]},${pal.h[2]})`);
+                        grad.addColorStop(0.55, `rgb(${pal.p[0]},${pal.p[1]},${pal.p[2]})`);
+                        grad.addColorStop(0.75, `rgb(${pal.m[0]},${pal.m[1]},${pal.m[2]})`);
+                        grad.addColorStop(1.0, `rgb(${pal.s[0]},${pal.s[1]},${pal.s[2]})`);
+                        mCtx2D.fillStyle = grad;
+                        mCtx2D.beginPath();
+                        mCtx2D.moveTo(p0L.x, p0L.y - 0.7);
+                        mCtx2D.lineTo(p0R.x, p0R.y - 0.7);
+                        mCtx2D.lineTo(p1R.x, p1R.y + 0.7);
+                        mCtx2D.lineTo(p1L.x, p1L.y + 0.7);
+                        mCtx2D.closePath();
+                        mCtx2D.fill();
+                    }
+                    mCtx2D.restore();
+                }
+            }
+
+            // --- Draw Golden Sparkling Ribbons & Hanging Beads Synced to Each Curtain Strip ---
+            for (let k = 0; k < 4; k++) {
+                const localP = clamp01((dropProgress - k * 0.075) / 0.775);
+                const ease = easeInOutCubic(localP);
+                if (ease <= 0.05) continue;
+
+                const baseX = k * (totalBandW / 4) - 4;
+                const fullH = mcH * (0.94 - k * 0.055);
+                const curDropY = -fullH * (1.0 - ease);
+                const stripAlpha = Math.min(0.95, ease * 1.25);
+
+                rbCtx.save();
+                rbCtx.globalAlpha = stripAlpha;
+
+                // 1. Vertical shimmering golden ribbon edge along the right edge of each silk strip
+                const ribGrad = rbCtx.createLinearGradient(0, Math.max(0, curDropY), 0, curDropY + fullH);
+                ribGrad.addColorStop(0.0, '#b8860b');
+                ribGrad.addColorStop(0.3, '#fff3b0');
+                ribGrad.addColorStop(0.55, '#ffd700');
+                ribGrad.addColorStop(0.8, '#fff4b8');
+                ribGrad.addColorStop(1.0, '#aa7c11');
+
+                rbCtx.strokeStyle = ribGrad;
+                rbCtx.lineWidth = mcW <= 768 ? 2.4 : 3.2;
+                rbCtx.lineCap = 'round';
+                rbCtx.beginPath();
+                const steps = 16;
+                for (let j = 0; j <= steps; j++) {
+                    const v = j / steps;
+                    const pt = getStripPt(k, 0.94, v, localP, ease, baseX, fullH, curDropY);
+                    if (j === 0) rbCtx.moveTo(pt.x, pt.y);
+                    else rbCtx.lineTo(pt.x, pt.y);
+                }
+                rbCtx.stroke();
+
+                // 2. Decorative Golden Ribbon Swag Band across upper-middle of each strip (v = 0.25)
+                const swagL = getStripPt(k, 0.06, 0.24, localP, ease, baseX, fullH, curDropY);
+                const swagM = getStripPt(k, 0.50, 0.29, localP, ease, baseX, fullH, curDropY);
+                const swagR = getStripPt(k, 0.94, 0.24, localP, ease, baseX, fullH, curDropY);
+                if (swagM.y > -20 && swagM.y < mcH) {
+                    rbCtx.strokeStyle = '#ffe885';
+                    rbCtx.lineWidth = mcW <= 768 ? 2.2 : 2.8;
+                    rbCtx.beginPath();
+                    rbCtx.moveTo(swagL.x, swagL.y);
+                    rbCtx.quadraticCurveTo(swagM.x, swagM.y, swagR.x, swagR.y);
+                    rbCtx.stroke();
+
+                    // Flowing golden ribbon tails hanging from the center tie-back knot
+                    const tailWave1 = Math.sin(timeSec * 2.2 + k) * 5;
+                    const tailWave2 = Math.cos(timeSec * 2.0 + k) * 5;
+                    rbCtx.lineWidth = 2.0;
+                    rbCtx.beginPath();
+                    rbCtx.moveTo(swagM.x, swagM.y - 2);
+                    rbCtx.quadraticCurveTo(swagM.x - 6 + tailWave1, swagM.y + 18, swagM.x - 10 + tailWave1, swagM.y + 38);
+                    rbCtx.moveTo(swagM.x, swagM.y - 2);
+                    rbCtx.quadraticCurveTo(swagM.x + 6 + tailWave2, swagM.y + 20, swagM.x + 11 + tailWave2, swagM.y + 42);
+                    rbCtx.stroke();
+
+                    // Center ribbon knot bead
+                    drawGoldenBead(rbCtx, swagM.x, swagM.y - 2, mcW <= 768 ? 3.5 : 4.5);
+                }
+
+                // 3. Hanging Golden Bead Tassels along the scalloped bottom hem (v = 1.0)
+                const beadStrands = [0.22, 0.50, 0.78];
+                for (let sIdx = 0; sIdx < beadStrands.length; sIdx++) {
+                    const uPos = beadStrands[sIdx];
+                    const hemPt = getStripPt(k, uPos, 1.0, localP, ease, baseX, fullH, curDropY);
+                    if (hemPt.y < -30 || hemPt.y > mcH + 10) continue;
+
+                    const strandLen = (sIdx === 1 ? 30 : 22) * (mcW <= 768 ? 0.85 : 1.0);
+                    const sway = Math.sin(timeSec * 2.4 + k * 1.5 + sIdx) * 4;
+
+                    // Fine gold thread
+                    rbCtx.strokeStyle = 'rgba(255, 224, 120, 0.85)';
+                    rbCtx.lineWidth = 1.1;
+                    rbCtx.beginPath();
+                    rbCtx.moveTo(hemPt.x, hemPt.y);
+                    rbCtx.quadraticCurveTo(hemPt.x + sway * 0.5, hemPt.y + strandLen * 0.5, hemPt.x + sway, hemPt.y + strandLen);
+                    rbCtx.stroke();
+
+                    // 3 gleaming golden beads along each strand
+                    const beadCount = sIdx === 1 ? 4 : 3;
+                    for (let b = 1; b <= beadCount; b++) {
+                        const bt = b / beadCount;
+                        const bx = hemPt.x + sway * bt;
+                        const by = hemPt.y + strandLen * bt;
+                        const br = (b === beadCount ? 3.4 : 2.3) * (mcW <= 768 ? 0.85 : 1.0);
+                        drawGoldenBead(rbCtx, bx, by, br);
+                    }
+                }
+
+                // 4. Twinkling Golden Sparkles along ribbons & beads
+                for (let sp = 0; sp < 4; sp++) {
+                    const sv = 0.18 + sp * 0.24;
+                    const su = sp % 2 === 0 ? 0.94 : 0.50;
+                    const spPt = getStripPt(k, su, sv, localP, ease, baseX, fullH, curDropY);
+                    if (spPt.y > 0 && spPt.y < mcH) {
+                        const twinkle = Math.pow(Math.max(0, Math.sin(timeSec * 3.8 + k * 2.1 + sp * 1.7)), 4);
+                        drawSparkleStar(rbCtx, spPt.x, spPt.y, (mcW <= 768 ? 5.5 : 7.5), twinkle * stripAlpha);
+                    }
+                }
+
+                rbCtx.restore();
+            }
+        }
+
+        // ============================================================
+        // 4. 60FPS SIDE-FRAMED PARALLAX DECOR (No Name Reveal Explosion)
         // ============================================================
         const secondaryBackdrop = document.getElementById('secondary-theme-backdrop');
         const bgDecorCanvas = document.getElementById('bg-decor-canvas');
-        const midBirdsCanvas = document.getElementById('mid-birds-canvas');
         const fgDecorCanvas = document.getElementById('fg-decor-canvas');
         const bgCtx = bgDecorCanvas.getContext('2d');
-        const midCtx = midBirdsCanvas.getContext('2d');
         const fgCtx = fgDecorCanvas.getContext('2d');
 
         const shapeTypes = ['heart', 'flower', 'butterfly', 'sparkle'];
-        // Rich tones that pop crisply on BOTH White and Woody Brown backgrounds
-        const weddingColors = ['#b32428', '#e88b9c', '#d4af37', '#c59b27', '#d8a06c', '#e6a8d7', '#f5c26b'];
+        // Rich luminous gold, ivory, rose & blush accents popping against Bright Red & Dark Red
+        const weddingColors = ['#ffd700', '#fff8e7', '#ffb6c1', '#ff8fa3', '#f5c26b', '#ffffff', '#ffe599'];
 
         function drawVectorShape(ctx, type, color) {
             ctx.save();
@@ -1430,7 +2212,7 @@ html_content = """
                 const rightW = new Path2D("M 17 16 C 27 4 32 10 25 16 C 32 22 27 28 17 16 Z");
                 ctx.fill(leftW);
                 ctx.fill(rightW);
-                ctx.fillStyle = '#4a3222';
+                ctx.fillStyle = '#4a1218';
                 ctx.beginPath();
                 ctx.roundRect ? ctx.roundRect(15, 8, 2, 16, 1) : ctx.rect(15, 8, 2, 16);
                 ctx.fill();
@@ -1515,7 +2297,6 @@ html_content = """
             return out;
         }
 
-        const isMobile = window.innerWidth <= 768;
         const bgCount = isMobile ? 24 : 56;
         const fgCount = isMobile ? 10 : 24;
 
@@ -1525,12 +2306,11 @@ html_content = """
             dH = window.innerHeight;
             dDpr = isMobile ? Math.min(window.devicePixelRatio || 1, 1.25) : Math.min(window.devicePixelRatio || 1, 2);
 
-            [bgDecorCanvas, midBirdsCanvas, fgDecorCanvas].forEach(c => {
+            [bgDecorCanvas, fgDecorCanvas].forEach(c => {
                 c.width = Math.floor(dW * dDpr);
                 c.height = Math.floor(dH * dDpr);
             });
             bgCtx.setTransform(dDpr, 0, 0, dDpr, 0, 0);
-            midCtx.setTransform(dDpr, 0, 0, dDpr, 0, 0);
             fgCtx.setTransform(dDpr, 0, 0, dDpr, 0, 0);
         }
         resizeDecorCanvases();
@@ -1601,107 +2381,69 @@ html_content = """
             });
         }
 
-        const cannonParticles = [];
-        const explosionBirds = [];
-
-        function fireSideCannon(side) {
-            const now = performance.now();
-            const count = isMobile ? 38 : 75;
-            for (let i = 0; i < count; i++) {
-                const type = shapeTypes[Math.floor(Math.random() * shapeTypes.length)];
-                const color = weddingColors[Math.floor(Math.random() * weddingColors.length)];
-                const angleDeg = side === 'left' ? -(Math.random() * 42 + 30) : -(Math.random() * 42 + 108);
-                const angle = angleDeg * (Math.PI / 180);
-                const speed = Math.random() * (isMobile ? 420 : 540) + (isMobile ? 560 : 760);
-
-                cannonParticles.push({
-                    sprite: getBlurredSprite(type, color, 0),
-                    side,
-                    vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed,
-                    gravity: isMobile ? 860 : 1020,
-                    spinSpeed: (Math.random() - 0.5) * 7.5,
-                    phase: Math.random() * Math.PI * 2,
-                    sizePx: Math.random() * 18 + 20,
-                    startTime: now + Math.random() * 1350
-                });
-            }
-        }
-
-        function spawnExplosionFlock() {
-            const now = performance.now();
-            const scrollY = window.scrollY || window.pageYOffset || 0;
-            const cRect = coupleDetails.getBoundingClientRect();
-            const originDocX = cRect.left + cRect.width / 2;
-            const originDocY = cRect.top + cRect.height / 2 + scrollY;
-
-            const count = isMobile ? 22 : 42;
-            for (let i = 0; i < count; i++) {
-                explosionBirds.push({
-                    originDocX,
-                    originDocY,
-                    tx: (Math.random() - 0.5) * dW * 2.2,
-                    ty: -(Math.random() * dH * 1.4 + 420),
-                    rotMax: (Math.random() - 0.5) * 0.7,
-                    scaleBase: (Math.random() * 14 + 28) / 52,
-                    flapPhase: Math.random() * Math.PI * 2,
-                    startTime: now + Math.random() * 2000,
-                    duration: Math.random() * 5000 + 14000
-                });
-            }
-        }
-
         // ============================================================
-        // 4. LOCKED SINGLE-SCROLL + SYNCHRONIZED SLOW EASE-IN-OUT PHOTOS
+        // 5. LOCKED SINGLE-SCROLL + DYNAMIC ROTATING IMAGES & CURTAINS
         // ============================================================
         const mainContent = document.getElementById('main-content');
         const part2Section = document.getElementById('part2-section');
-        const coupleDetails = document.getElementById('couple-details');
-        const couplePhotoWrap = document.getElementById('couple-photo-wrap');
-        const couplePhotoWrap1 = document.getElementById('couple-photo-wrap-1');
-        const couplePhotoWrap2 = document.getElementById('couple-photo-wrap-2');
+        const oillampWrap = document.getElementById('oillamp-wrap');
+        const png1Wrap = document.getElementById('png1-wrap');
+        const couple2Wrap = document.getElementById('couple-photo-wrap-2');
+        const coupleWrap = document.getElementById('couple-photo-wrap');
+        const png2Wrap = document.getElementById('png2-wrap');
         const sections = Array.from(document.querySelectorAll('.snap-section'));
 
         let currentSectionIdx = 0;
         let isAutoScrolling = false;
         let scrollCooldownUntil = 0;
-        let celebrationTriggered = false;
-        let themeBlend = 0;
-        let currentPhoto1P = 0;
-        let currentPhoto2P = 0;
 
-        function applySectionPhotosProgress(p1, p2) {
+        function applySectionPhotosProgress(p1, p2, p3) {
             const isSmall = window.innerWidth <= 960;
 
-            if (couplePhotoWrap1) {
-                const c1 = clamp01(p1);
-                const x1 = -115 + c1 * (115 - 22);
-                const rot1 = 20 + c1 * 40;
-                const op1 = clamp01(c1 * 1.35);
-                couplePhotoWrap1.style.opacity = op1.toFixed(3);
-                couplePhotoWrap1.style.transform = isSmall
-                    ? `translate3d(${x1.toFixed(3)}%, 0, 0) rotate(${rot1.toFixed(2)}deg)`
-                    : `translate3d(${x1.toFixed(3)}%, -50%, 0) rotate(${rot1.toFixed(2)}deg)`;
+            // Section 1: oillamp.png + PNG1.png
+            const c1 = clamp01(p1);
+            const op1 = clamp01(c1 * 1.35);
+            if (oillampWrap) {
+                const xLamp = -100 + c1 * 100;
+                oillampWrap.style.opacity = op1.toFixed(3);
+                oillampWrap.style.transform = `translate3d(${xLamp.toFixed(3)}%, 0, 0)`;
+            }
+            if (png1Wrap) {
+                const xPng1 = -115 + c1 * (115 - 16);
+                const rotPng1 = -15 + c1 * 30;
+                png1Wrap.style.opacity = op1.toFixed(3);
+                png1Wrap.style.transform = isSmall
+                    ? `translate3d(${xPng1.toFixed(3)}%, 0, 0) rotate(${rotPng1.toFixed(2)}deg)`
+                    : `translate3d(${xPng1.toFixed(3)}%, -50%, 0) rotate(${rotPng1.toFixed(2)}deg)`;
             }
 
+            // Section 2 (Lineage section — couple2.png & couple.png):
             const c2 = clamp01(p2);
             const op2 = clamp01(c2 * 1.35);
-
-            if (couplePhotoWrap) {
+            if (couple2Wrap) {
+                const xLeft = -115 + c2 * (115 - 20);
+                const rotLeft = 20 + c2 * 40;
+                couple2Wrap.style.opacity = op2.toFixed(3);
+                couple2Wrap.style.transform = isSmall
+                    ? `translate3d(${xLeft.toFixed(3)}%, 0, 0) rotate(${rotLeft.toFixed(2)}deg)`
+                    : `translate3d(${xLeft.toFixed(3)}%, -50%, 0) rotate(${rotLeft.toFixed(2)}deg)`;
+            }
+            if (coupleWrap) {
                 const xRight = 105 - c2 * (105 - 23);
-                couplePhotoWrap.style.opacity = op2.toFixed(3);
-                couplePhotoWrap.style.transform = isSmall
+                coupleWrap.style.opacity = op2.toFixed(3);
+                coupleWrap.style.transform = isSmall
                     ? `translate3d(${xRight.toFixed(3)}%, 0, 0)`
                     : `translate3d(${xRight.toFixed(3)}%, -50%, 0)`;
             }
 
-            if (couplePhotoWrap2) {
-                const xLeft = -115 + c2 * (115 - 20);
-                const rotLeft = 20 + c2 * 40;
-                couplePhotoWrap2.style.opacity = op2.toFixed(3);
-                couplePhotoWrap2.style.transform = isSmall
-                    ? `translate3d(${xLeft.toFixed(3)}%, 0, 0) rotate(${rotLeft.toFixed(2)}deg)`
-                    : `translate3d(${xLeft.toFixed(3)}%, -50%, 0) rotate(${rotLeft.toFixed(2)}deg)`;
+            // Section 4 (Baraat Schedule — PNG2.png):
+            const c3 = clamp01(p3);
+            const op3 = clamp01(c3 * 1.35);
+            if (png2Wrap) {
+                const xPng2 = 100 - c3 * 100;
+                const rotPng2 = 12 - c3 * 12;
+                png2Wrap.style.opacity = op3.toFixed(3);
+                png2Wrap.style.transform = `translate3d(${xPng2.toFixed(3)}%, -50%, 0) rotate(${rotPng2.toFixed(2)}deg)`;
             }
         }
 
@@ -1728,13 +2470,15 @@ html_content = """
             const endY = getSectionTargetY(targetIdx);
             const distance = endY - startY;
 
-            const involvesPhotoSec = (targetIdx === 1 || prevIdx === 1 || targetIdx === 2 || prevIdx === 2);
+            const involvesPhotoSec = ([1, 2, 4].includes(targetIdx) || [1, 2, 4].includes(prevIdx));
             const duration = involvesPhotoSec ? 2350 : 1650;
 
             const startP1 = currentPhoto1P;
             const endP1 = (targetIdx === 1) ? 1 : 0;
             const startP2 = currentPhoto2P;
             const endP2 = (targetIdx === 2) ? 1 : 0;
+            const startP3 = currentPhoto3P;
+            const endP3 = (targetIdx === 4) ? 1 : 0;
             const startTime = performance.now();
 
             function step(now) {
@@ -1746,7 +2490,8 @@ html_content = """
 
                 currentPhoto1P = startP1 + (endP1 - startP1) * ease;
                 currentPhoto2P = startP2 + (endP2 - startP2) * ease;
-                applySectionPhotosProgress(currentPhoto1P, currentPhoto2P);
+                currentPhoto3P = startP3 + (endP3 - startP3) * ease;
+                applySectionPhotosProgress(currentPhoto1P, currentPhoto2P, currentPhoto3P);
 
                 if (t < 1) {
                     requestAnimationFrame(step);
@@ -1754,7 +2499,8 @@ html_content = """
                     window.scrollTo(0, endY);
                     currentPhoto1P = endP1;
                     currentPhoto2P = endP2;
-                    applySectionPhotosProgress(currentPhoto1P, currentPhoto2P);
+                    currentPhoto3P = endP3;
+                    applySectionPhotosProgress(currentPhoto1P, currentPhoto2P, currentPhoto3P);
                     isAutoScrolling = false;
                     scrollCooldownUntil = performance.now() + 250;
                 }
@@ -1835,7 +2581,7 @@ html_content = """
         });
 
         // ============================================================
-        // 5. WOODY BROWN THEME TRANSITION + COUPLE POP-UP TRIGGER
+        // 6. DARK RED SECONDARY THEME TRANSITION
         // ============================================================
         function setSecondaryThemeActive(isActive) {
             if (isActive) {
@@ -1845,14 +2591,6 @@ html_content = """
                 secondaryBackdrop.classList.remove('secondary-active');
                 document.body.classList.remove('on-secondary-theme');
             }
-        }
-
-        function triggerCoupleCelebration() {
-            if (celebrationTriggered) return;
-            celebrationTriggered = true;
-            fireSideCannon('left');
-            fireSideCannon('right');
-            spawnExplosionFlock();
         }
 
         function checkSecondaryThemeTransition() {
@@ -1869,9 +2607,7 @@ html_content = """
             const scrollY = window.scrollY || window.pageYOffset || 0;
 
             checkSecondaryThemeTransition();
-
-            const targetSec = secondaryBackdrop.classList.contains('secondary-active') ? 1 : 0;
-            themeBlend += (targetSec - themeBlend) * 0.05;
+            renderBaraatCurtains(timeSec, currentPhoto1P);
 
             bgCtx.clearRect(0, 0, dW, dH);
             fgCtx.clearRect(0, 0, dW, dH);
@@ -1911,11 +2647,8 @@ html_content = """
                 bgCtx.restore();
             }
 
-            // 2. V-Formation Pencil Bird Flocks (Dark Woody Brown on White -> Champagne Gold on Woody Brown)
-            const br = Math.round(74 + themeBlend * (245 - 74));
-            const bg = Math.round(50 + themeBlend * (222 - 50));
-            const bb = Math.round(34 + themeBlend * (179 - 34));
-            const birdColor = `rgb(${br},${bg},${bb})`;
+            // 2. V-Formation Pencil Bird Flocks (Warm champagne cream/gold on Bright Red & Dark Red)
+            const birdColor = 'rgb(255, 236, 194)';
 
             for (let f = 0; f < birdFlocks.length; f++) {
                 const fl = birdFlocks[f];
@@ -1969,48 +2702,7 @@ html_content = """
                 }
             }
 
-            // 3. Behind-Names Explosion Bird Flock (Canvas, z-index 10)
-            if (explosionBirds.length > 0) {
-                midCtx.clearRect(0, 0, dW, dH);
-                midCtx.strokeStyle = '#f5deb3';
-                midCtx.lineWidth = 3.4;
-                midCtx.lineCap = 'round';
-                midCtx.lineJoin = 'round';
-
-                for (let i = explosionBirds.length - 1; i >= 0; i--) {
-                    const eb = explosionBirds[i];
-                    const p = (now - eb.startTime) / eb.duration;
-                    if (p < 0) continue;
-                    if (p >= 1) {
-                        explosionBirds.splice(i, 1);
-                        continue;
-                    }
-                    const ease = 1 - Math.pow(1 - p, 2.2);
-                    const bx = eb.originDocX + eb.tx * ease;
-                    const by = (eb.originDocY - scrollY) + eb.ty * ease;
-                    const sc = eb.scaleBase * (0.35 + 1.15 * ease);
-                    const alpha = p < 0.12 ? (p / 0.12) * 0.92 : (1 - (p - 0.12) / 0.88) * 0.92;
-
-                    const flap = Math.sin(timeSec * 6.5 + eb.flapPhase) * 0.5 + 0.5;
-                    const tipY = -12 + flap * 26;
-                    const ctrlY = -8 + flap * 13;
-
-                    midCtx.save();
-                    midCtx.globalAlpha = Math.max(0, alpha);
-                    midCtx.translate(bx, by);
-                    midCtx.rotate(eb.rotMax * ease);
-                    midCtx.scale(sc, sc);
-                    midCtx.beginPath();
-                    midCtx.moveTo(-26, tipY);
-                    midCtx.quadraticCurveTo(-12, ctrlY, 0, 2);
-                    midCtx.quadraticCurveTo(12, ctrlY, 26, tipY);
-                    midCtx.stroke();
-                    midCtx.restore();
-                }
-                if (explosionBirds.length === 0) midCtx.clearRect(0, 0, dW, dH);
-            }
-
-            // 4. Foreground Side-Framed Parallax Sprites
+            // 3. Foreground Side-Framed Parallax Sprites
             const fgWrapH = dH + 220;
             for (let i = 0; i < fgParticles.length; i++) {
                 const p = fgParticles[i];
@@ -2045,47 +2737,11 @@ html_content = """
                 fgCtx.restore();
             }
 
-            // 5. Realistic Gravity Side-Cannon Particles
-            for (let i = cannonParticles.length - 1; i >= 0; i--) {
-                const cp = cannonParticles[i];
-                const t = (now - cp.startTime) / 1000;
-                if (t < 0) continue;
-
-                const origX = cp.side === 'left' ? -20 : dW + 20;
-                const origY = dH * 0.88;
-
-                const dragX = 0.72;
-                const dragY = 0.35;
-                const x = origX
-                        + cp.vx * ((1 - Math.exp(-dragX * t)) / dragX)
-                        + Math.sin(t * 4.0 + cp.phase) * 12 * Math.min(1, t);
-                const y = origY
-                        + cp.vy * ((1 - Math.exp(-dragY * t)) / dragY)
-                        + 0.5 * cp.gravity * t * t;
-
-                if (y > dH + 140 || t > 4.6) {
-                    cannonParticles.splice(i, 1);
-                    continue;
-                }
-
-                const sc = Math.min(1, 0.35 + t * 3.0);
-                const alpha = t > 2.8 ? Math.max(0, 1 - (t - 2.8) / 1.2) : Math.min(1, t * 8);
-                const drawSize = cp.sizePx * (112 / 64);
-
-                fgCtx.save();
-                fgCtx.globalAlpha = alpha;
-                fgCtx.translate(x, y);
-                fgCtx.rotate(cp.spinSpeed * t);
-                fgCtx.scale(sc, sc);
-                fgCtx.drawImage(cp.sprite, -drawSize * 0.5, -drawSize * 0.5, drawSize, drawSize);
-                fgCtx.restore();
-            }
-
             requestAnimationFrame(renderDecorFrame);
         }
 
         // ============================================================
-        // 6. SCHEDULE TABLE SLIDE ARROWS (Desktop Narrow Screens Only)
+        // 7. SCHEDULE TABLE SLIDE ARROWS (Desktop Narrow Screens Only)
         // ============================================================
         const scheduleScrollWrap = document.getElementById('schedule-scroll-wrap');
         const tableSlideBar = document.getElementById('table-slide-bar');
@@ -2121,15 +2777,16 @@ html_content = """
         window.addEventListener('load', updateTableSlideBar);
         window.addEventListener('resize', () => {
             resizeDecorCanvases();
+            resizeBaraatCurtainCanvas();
             updateTableSlideBar();
-            applySectionPhotosProgress(currentPhoto1P, currentPhoto2P);
+            applySectionPhotosProgress(currentPhoto1P, currentPhoto2P, currentPhoto3P);
             if (isCurtainOpening && !isAutoScrolling) {
                 window.scrollTo(0, getSectionTargetY(currentSectionIdx));
             }
         });
 
         // ============================================================
-        // 7. BIDIRECTIONAL BLUR-IN-FADE-IN SCROLL OBSERVER
+        // 8. BIDIRECTIONAL BLUR-IN-FADE-IN SCROLL OBSERVER
         // ============================================================
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -2141,20 +2798,11 @@ html_content = """
                         el.classList.add('visible-fade');
                         typeWriterFadeIn(el);
                     }
-                    if (el.id === 'couple-details') {
-                        el.classList.add('couple-revealed');
-                        setSecondaryThemeActive(true);
-                        triggerCoupleCelebration();
-                    }
-                    if (el.classList.contains('schedule-box')) {
-                        updateTableSlideBar();
-                    }
                 } else {
                     if (el.classList.contains('fade-up')) { el.classList.remove('visible-up'); }
                     if (el.classList.contains('ink-trigger')) { el.classList.remove('visible-ink'); }
-                    if (el.classList.contains('type-fade')) { el.classList.remove('visible-fade'); }
-                    if (el.id === 'couple-details') {
-                        el.classList.remove('couple-revealed');
+                    if (el.classList.contains('type-fade')) {
+                        el.classList.remove('visible-fade');
                     }
                 }
             });
@@ -2168,12 +2816,12 @@ html_content = """
 
             setTimeout(() => {
                 fitBismillah();
+                resizeBaraatCurtainCanvas();
                 updateTableSlideBar();
-                applySectionPhotosProgress(0, 0);
+                applySectionPhotosProgress(0, 0, 0);
                 mainContent.classList.add('site-revealed');
 
                 bgDecorCanvas.classList.add('decor-revealed');
-                midBirdsCanvas.classList.add('decor-revealed');
                 fgDecorCanvas.classList.add('decor-revealed');
                 if (!decorLoopActive) {
                     decorLoopActive = true;
@@ -2190,7 +2838,7 @@ html_content = """
         }
 
         // ============================================================
-        // 8. INTERACTIVE TAP / CLICK HANDLER
+        // 9. INTERACTIVE TAP / CLICK HANDLER
         // ============================================================
         document.addEventListener('click', function(e) {
             if (!isCurtainOpening) return;
@@ -2240,7 +2888,7 @@ html_content = """
         });
 
         // ============================================================
-        // 9. TYPEWRITER "FADE-IN" LOGIC
+        // 10. TYPEWRITER "FADE-IN" LOGIC
         // ============================================================
         function typeWriterFadeIn(el) {
             if(el.dataset.typed) return;
@@ -2270,6 +2918,6 @@ html_content = """
     </script>
 </body>
 </html>
-""".replace("__COUPLE_PHOTO_HTML__", couple_photo_html).replace("__COUPLE_PHOTO_1_HTML__", couple_photo_1_html).replace("__COUPLE_PHOTO_2_HTML__", couple_photo_2_html)
+""".replace("__OIL_LAMP_HTML__", oil_lamp_html).replace("__PNG1_HTML__", png1_html).replace("__COUPLE2_HTML__", couple2_html).replace("__COUPLE_HTML__", couple_html).replace("__PNG2_HTML__", png2_html)
 
 components.html(html_content, scrolling=True)
