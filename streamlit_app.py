@@ -5,7 +5,7 @@ import streamlit.components.v1 as components
 
 # Configure the page setting
 st.set_page_config(
-    page_title="Baraat Invitation - Ms. Rimsha Fatima",
+    page_title="Baraat Invitation - D/o Mr.Ahmer Mukhtar (Late)",
     layout="wide",
     initial_sidebar_state="collapsed"
 )
