@@ -1322,6 +1322,7 @@ html_content = """
                    <div class="looking-forward-name">M. Shahbaz Rashid</div>
                    <div class="looking-forward-name">M. Farooq Arshad</div>
                    <div class="looking-forward-name">M. Ahsan Rashid</div>
+                   <div class="looking-forward-name looking-forward-cousins">Along with M.Qaisar Mukhtar and Brothers</div>
                </div>
 
                <div class="gold-section-divider"></div>
