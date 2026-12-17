@@ -899,7 +899,7 @@ html_content = """
            ========================================= */
         @media (max-width: 960px) {
             :root {
-                --lamp-w: 48vw;
+                --lamp-w: 32vw;
                 --png2-w: 92vw;
             }
             #sec-baraat-invite {
@@ -907,19 +907,22 @@ html_content = """
             }
             #baraat-brightred-shield {
                 width: calc(100% - 30vw);
-                -webkit-mask-image: linear-gradient(to right, black calc(100% - 50px), transparent 100%);
-                mask-image: linear-gradient(to right, black calc(100% - 50px), transparent 100%);
+                -webkit-mask-image: linear-gradient(to right, black calc(100% - 40px), transparent 100%);
+                mask-image: linear-gradient(to right, black calc(100% - 40px), transparent 100%);
             }
             .baraat-left-col {
                 width: 65vw;
                 margin-bottom: 16vh;
             }
+            /* oillamp.png: Anchored in right 30% area with centered focal point */
             .oillamp-wrap {
                 right: 0;
-                width: 48vw;
+                width: 32vw;
+                height: 100%;
             }
             .oillamp-wrap .couple-photo {
-                object-position: right center;
+                object-fit: cover;
+                object-position: center center !important;
             }
             .png1-invite-wrap {
                 top: auto;
@@ -986,6 +989,17 @@ html_content = """
             }
             .ink-spread-anim {
                 filter: blur(6px);
+            }
+
+            /* oillamp.png: Mobile 30% right area, displaying central part of picture */
+            .oillamp-wrap {
+                right: 0;
+                width: 32vw;
+                height: 100%;
+            }
+            .oillamp-wrap .couple-photo {
+                object-fit: cover;
+                object-position: center center !important;
             }
 
             .type-fade { font-size: 1.35rem !important; margin-bottom: 4.5vh; }
@@ -1094,6 +1108,7 @@ html_content = """
             .garden-container { gap: 14px; height: 74px; }
             .flower { font-size: 2.8rem; }
             .butterfly { font-size: 1.5rem; }
+            .oillamp-wrap { width: 32vw; }
             .png1-invite-wrap { width: 40vw; }
             .couple-photo-wrap { width: min(195px, 52vw); }
             .couple-photo-wrap-2 { width: min(155px, 40vw); }
@@ -1157,7 +1172,7 @@ html_content = """
 
            <!-- SECTION 1: Baraat Invite -->
            <section id="sec-baraat-invite" class="snap-section">
-               <!-- oillamp.png in 30% right area, sliding out rightward from behind Bright Red shield -->
+               <!-- oillamp.png in 30% right area, centered focus on mobile -->
                <div id="oillamp-wrap" class="oillamp-wrap">
                    __OIL_LAMP_HTML__
                </div>
@@ -1215,7 +1230,7 @@ html_content = """
                                                <path d="M 16 16 C 10 14 11 6 16 8 C 21 6 22 14 16 16 Z" transform="rotate(288 16 16)" />
                                            </g>
                                            <g class="flower-center">
-                                               <circle cx="16" cy="16" r="3" fill="#ffd700" />
+                                               <circle cx="16" cy="16" r="3" fill="#b31b34" />
                                                <circle cx="16" cy="16" r="1.5" fill="#fff" opacity="0.8"/>
                                            </g>
                                        </svg>
@@ -1464,21 +1479,36 @@ html_content = """
 
                     float vScreen = clamp((v - 0.30) / 0.68, 0.0, 1.0);
                     float stageGlow = 0.84 + 0.22 * exp(-pow((vScreen - 0.34) * 1.9, 2.0));
-                    float hemShadow = 1.0 - 0.18 * pow(vScreen, 1.8);
+                    float hemShadow = 1.0 - 0.22 * pow(vScreen, 1.8);
                     float vLight = stageGlow * hemShadow;
 
                     float sharpSpec = pow(max(0.0, slope), 6.5);
                     float broadSheen = pow(max(0.0, slope), 2.0);
                     float rimSheen = pow(1.0 - abs(slope), 3.0) * 0.20;
                     float valleyShadow = pow(max(0.0, -slope), 1.45);
-                    float weave = 0.975 + 0.025 * sin(u * 540.0 + v * 65.0) * sin(v * 320.0);
+                    float weave = 0.975 + 0.025 * sin(u * 240.0 + v * 65.0) * sin(v * 300.0);
 
-                    vec3 silkCol = vec3(0.49, 0.03, 0.08);
-                    silkCol -= valleyShadow * vec3(0.37, 0.028, 0.06);
-                    silkCol += broadSheen * vec3(0.30, 0.06, 0.10);
-                    silkCol += rimSheen * vec3(0.36, 0.08, 0.14);
-                    silkCol += sharpSpec * vec3(0.42, 0.24, 0.27);
-                    silkCol += max(0.0, ridge) * 0.04 * vec3(0.3, 0.05, 0.08);
+                    vec3 baseCol;
+                    if (stripIdx < 0.5) {
+                        baseCol = vec3(0.46, 0.02, 0.07);
+                    } else if (stripIdx < 1.5) {
+                        baseCol = vec3(0.56, 0.03, 0.09);
+                    } else if (stripIdx < 2.5) {
+                        baseCol = vec3(0.38, 0.01, 0.05);
+                    } else {
+                        baseCol = vec3(0.51, 0.02, 0.08);
+                    }
+
+                    vec3 shadowCol = vec3(0.30, 0.015, 0.04);
+                    vec3 sheenCol  = vec3(0.28, 0.05, 0.09);
+                    vec3 specCol   = vec3(0.40, 0.20, 0.23);
+
+                    vec3 silkCol = baseCol
+                                 - valleyShadow * shadowCol
+                                 + broadSheen * sheenCol
+                                 + rimSheen * (sheenCol * 0.9)
+                                 + sharpSpec * specCol
+                                 + max(0.0, ridge) * 0.04 * sheenCol;
 
                     vec3 finalCol = silkCol * vLight * weave;
                     gl_FragColor = vec4(clamp(finalCol, 0.0, 1.0), u_alpha);
@@ -1835,13 +1865,13 @@ html_content = """
                     // 4 layered Royal Red silk strips with rich crimson & burgundy depth
                     vec3 baseCol;
                     if (stripIdx < 0.5) {
-                        baseCol = vec3(0.46, 0.02, 0.07); // Deep Royal Crimson
+                        baseCol = vec3(0.46, 0.02, 0.07);
                     } else if (stripIdx < 1.5) {
-                        baseCol = vec3(0.56, 0.03, 0.09); // Rich Ruby Red
+                        baseCol = vec3(0.56, 0.03, 0.09);
                     } else if (stripIdx < 2.5) {
-                        baseCol = vec3(0.38, 0.01, 0.05); // Imperial Burgundy
+                        baseCol = vec3(0.38, 0.01, 0.05);
                     } else {
-                        baseCol = vec3(0.51, 0.02, 0.08); // Royal Velvet Red
+                        baseCol = vec3(0.51, 0.02, 0.08);
                     }
 
                     vec3 shadowCol = vec3(0.30, 0.015, 0.04);
@@ -1912,7 +1942,7 @@ html_content = """
             mGl.vertexAttribPointer(maMeta, 2, mGl.FLOAT, false, 24, 16);
 
             mGl.enable(mGl.BLEND);
-            mGl.blendFunc(mGl.SRC_ALPHA, mGl.ONE_MINUS_SRC_ALPHA);
+            mGl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
             mGlState = {
                 M_COLS, M_ROWS, mVertexData,
@@ -2126,7 +2156,6 @@ html_content = """
                     rbCtx.quadraticCurveTo(swagM.x, swagM.y, swagR.x, swagR.y);
                     rbCtx.stroke();
 
-                    // Flowing golden ribbon tails hanging from the center tie-back knot
                     const tailWave1 = Math.sin(timeSec * 2.2 + k) * 5;
                     const tailWave2 = Math.cos(timeSec * 2.0 + k) * 5;
                     rbCtx.lineWidth = 2.0;
@@ -2137,11 +2166,10 @@ html_content = """
                     rbCtx.quadraticCurveTo(swagM.x + 6 + tailWave2, swagM.y + 20, swagM.x + 11 + tailWave2, swagM.y + 42);
                     rbCtx.stroke();
 
-                    // Center ribbon knot bead
                     drawGoldenBead(rbCtx, swagM.x, swagM.y - 2, mcW <= 768 ? 3.5 : 4.5);
                 }
 
-                // 3. Hanging Golden Bead Tassels along the scalloped bottom hem (v = 1.0)
+                // 3. Hanging Golden Bead Tassels along the bottom hem
                 const beadStrands = [0.22, 0.50, 0.78];
                 for (let sIdx = 0; sIdx < beadStrands.length; sIdx++) {
                     const uPos = beadStrands[sIdx];
@@ -2151,7 +2179,6 @@ html_content = """
                     const strandLen = (sIdx === 1 ? 30 : 22) * (mcW <= 768 ? 0.85 : 1.0);
                     const sway = Math.sin(timeSec * 2.4 + k * 1.5 + sIdx) * 4;
 
-                    // Fine gold thread
                     rbCtx.strokeStyle = 'rgba(255, 224, 120, 0.85)';
                     rbCtx.lineWidth = 1.1;
                     rbCtx.beginPath();
@@ -2159,7 +2186,6 @@ html_content = """
                     rbCtx.quadraticCurveTo(hemPt.x + sway * 0.5, hemPt.y + strandLen * 0.5, hemPt.x + sway, hemPt.y + strandLen);
                     rbCtx.stroke();
 
-                    // 3 gleaming golden beads along each strand
                     const beadCount = sIdx === 1 ? 4 : 3;
                     for (let b = 1; b <= beadCount; b++) {
                         const bt = b / beadCount;
@@ -2170,7 +2196,7 @@ html_content = """
                     }
                 }
 
-                // 4. Twinkling Golden Sparkles along ribbons & beads
+                // 4. Twinkling Golden Sparkles
                 for (let sp = 0; sp < 4; sp++) {
                     const sv = 0.18 + sp * 0.24;
                     const su = sp % 2 === 0 ? 0.94 : 0.50;
@@ -2186,7 +2212,7 @@ html_content = """
         }
 
         // ============================================================
-        // 4. 60FPS SIDE-FRAMED PARALLAX DECOR (No Name Reveal Explosion)
+        // 4. 60FPS SIDE-FRAMED PARALLAX DECOR
         // ============================================================
         const secondaryBackdrop = document.getElementById('secondary-theme-backdrop');
         const bgDecorCanvas = document.getElementById('bg-decor-canvas');
@@ -2195,7 +2221,6 @@ html_content = """
         const fgCtx = fgDecorCanvas.getContext('2d');
 
         const shapeTypes = ['heart', 'flower', 'butterfly', 'sparkle'];
-        // Rich luminous gold, ivory, rose & blush accents popping against Bright Red & Dark Red
         const weddingColors = ['#ffd700', '#fff8e7', '#ffb6c1', '#ff8fa3', '#f5c26b', '#ffffff', '#ffe599'];
 
         function drawVectorShape(ctx, type, color) {
