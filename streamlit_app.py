@@ -1274,9 +1274,10 @@ html_content = """
            <section id="sec-lineage" class="snap-section">
                <div id="couple-stage-wrap" class="couple-stage-layout">
                    <div id="lineage-details" class="lineage-details obs fade-up">
-                       <div class="lineage-label">Daughter of</div>
+                       <div class="lineage-label">Grand-Daughter of</div>
                        <div class="lineage-name">Haji Mukhtar Ahmed (Late)</div>
                        <div class="lineage-and">and</div>
+                       <div class="lineage-label">Daughter of</div>
                        <div class="lineage-name">Mr. Ahmed Mukhtar (Late)</div>
                    </div>
                </div>
