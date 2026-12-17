@@ -916,7 +916,7 @@ html_content = """
             transition: opacity 0.3s ease;
         }
         .section-scroll-hint .scroll-arrow {
-            font-size: 5.15rem;
+            font-size: 4.15rem;
             line-height: 1;
         }
         @keyframes scrollGuideBounce {
