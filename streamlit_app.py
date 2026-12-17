@@ -1205,7 +1205,11 @@ html_content = """
                    <div class="hadith-arabic">النِّكَاحُ مِنْ سُنَّتِي</div>
                    <div class="hadith-trans">"Nikah is my Sunnah" — (Sahih Muslim)</div>
                </div>
-
+<div class="section-scroll-hint" onclick="stepSection(1)">
+                   <span>Scroll down</span>
+                   <span class="scroll-arrow">↓</span>
+               </div>
+               <div class="gold-section-divider"></div>
                <div class="gold-section-divider"></div>
            </section>
 
@@ -1317,7 +1321,11 @@ html_content = """
                        </div>
                    </div>
                </div>
-
+<div class="section-scroll-hint" onclick="stepSection(1)">
+                   <span>Scroll down</span>
+                   <span class="scroll-arrow">↓</span>
+               </div>
+               <div class="gold-section-divider"></div>
                <div class="gold-section-divider"></div>
            </section>
        </div>
@@ -1341,7 +1349,11 @@ html_content = """
                <div id="couple-photo-wrap" class="couple-photo-wrap">
                    __COUPLE_HTML__
                </div>
-
+<div class="section-scroll-hint" onclick="stepSection(1)">
+                   <span>Scroll down</span>
+                   <span class="scroll-arrow">↓</span>
+               </div>
+               <div class="gold-section-divider"></div>
                <div class="gold-section-divider"></div>
            </section>
 
@@ -1363,7 +1375,11 @@ html_content = """
                    <div class="looking-forward-name">M. Ahsan Rashid</div>
                    <div class="looking-forward-name looking-forward-cousins">Along with M.Qaisar Mukhtar and Brothers</div>
                </div>
-
+<div class="section-scroll-hint" onclick="stepSection(1)">
+                   <span>Scroll down</span>
+                   <span class="scroll-arrow">↓</span>
+               </div>
+               <div class="gold-section-divider"></div>
                <div class="gold-section-divider"></div>
            </section>
 
@@ -1397,7 +1413,11 @@ html_content = """
                        </table>
                    </div>
                </div>
-
+<div class="section-scroll-hint" onclick="stepSection(1)">
+                   <span>Scroll down</span>
+                   <span class="scroll-arrow">↓</span>
+               </div>
+               <div class="gold-section-divider"></div>
                <div class="gold-section-divider"></div>
            </section>
 
