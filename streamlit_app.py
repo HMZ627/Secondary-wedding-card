@@ -893,7 +893,46 @@ html_content = """
         @keyframes bfWing { 0% { transform: scaleX(1); } 100% { transform: scaleX(0.25); } }
 
         .visible-up { opacity: 1 !important; filter: blur(0px) !important; transform: translateY(0) !important; }
+/* --- Animated "Scroll down ↓" Section Guide --- */
+        .section-scroll-hint {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-style: italic;
+            cursor: pointer;
+            z-index: 26;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            animation: scrollGuideBounce 2.2s infinite ease-in-out;
+            transition: opacity 0.3s ease;
+        }
+        .section-scroll-hint .scroll-arrow {
+            font-size: 1.15rem;
+            line-height: 1;
+        }
+        @keyframes scrollGuideBounce {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, 6px); }
+        }
 
+        /* High-contrast colors for both light & dark themes */
+        #part1-wrapper .section-scroll-hint {
+            color: #ffeaa7;
+            text-shadow: 0 1px 4px rgba(45, 10, 0, 0.85), 0 0 10px rgba(212, 175, 55, 0.7);
+        }
+        #part2-section .section-scroll-hint {
+            color: #fbe59c;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+        }
         /* =========================================
            MOBILE & TABLET RESPONSIVENESS
            ========================================= */
