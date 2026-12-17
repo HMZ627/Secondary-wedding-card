@@ -1352,7 +1352,7 @@ html_content = """
                                    <td><b>BARAAT</b></td>
                                    <td>Friday, 25th December 2026</td>
                                    <td>12:00 PM</td>
-                                   <td>Grand Al-Noor Marriage Hall (JTS)<br><span class="venue-sub">(Near Faridia Park, Tariq Bin Ziad Colony, Sahiwal)</span></td>
+                                   <td>Grand Al-Noor Marquee (JTS)<br><span class="venue-sub">(Near Faridia Park, Tariq Bin Ziad Colony, Sahiwal)</span></td>
                                </tr>
                            </tbody>
                        </table>
