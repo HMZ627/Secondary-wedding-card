@@ -1370,10 +1370,10 @@ html_content = """
                    <div class="looking-forward-name">M. Ghulam Dastageer Chohan</div>
                    <div class="looking-forward-name">M. Amjad Chohan</div>
                    <div class="looking-forward-name">M. Asif Mukhtar</div>
+                   <div class="looking-forward-name">M. Shahzad Rashid</div>
                    <div class="looking-forward-name">M. Shahbaz Rashid</div>
                    <div class="looking-forward-name">M. Farooq Arshad</div>
                    <div class="looking-forward-name">M. Ahsan Rashid</div>
-                   <div class="looking-forward-name">M. Shahzad Rashid</div>
                    <div class="looking-forward-name looking-forward-cousins">Along with M.Qaisar Mukhtar and Brothers</div>
                </div>
 <div class="section-scroll-hint" onclick="stepSection(1)">
