@@ -1364,8 +1364,6 @@ html_content = """
 
                <div class="looking-forward-box obs fade-up">
                    <div class="looking-forward-heading">Looking Forward:</div>
-                   <div class="looking-forward-name">M. Ali Ahmer</div>
-                   <div class="looking-forward-name">M. Umer Mukhtar</div>
                    <div class="looking-forward-name">M. Abdul Rashid Afzal</div>
                    <div class="looking-forward-name">M. Ghulam Dastageer Chohan</div>
                    <div class="looking-forward-name">M. Amjad Chohan</div>
